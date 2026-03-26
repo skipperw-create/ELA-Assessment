@@ -1,0 +1,2510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade 11 ELA — NJSLA Standards Exam</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f8f4ed;
+  --cream: #fdfaf5;
+  --ink: #1c1812;
+  --ink2: #2e2a22;
+  --rust: #8b3a2a;
+  --gold: #b8892a;
+  --gold-pale: #f0e4c0;
+  --sage: #3d5c36;
+  --slate: #2c3e52;
+  --muted: #7a6f5e;
+  --border: #d8cebc;
+  --border-light: #ede6d8;
+  --card: #ffffff;
+  --correct: #2d5a27;
+  --correct-bg: #edf7eb;
+  --wrong: #7a2020;
+  --wrong-bg: #fdf0f0;
+  --pending: #6b5500;
+  --pending-bg: #fdf8ec;
+  --radius: 8px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Crimson Pro', Georgia, serif;
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+/* ── COVER PAGE ── */
+#cover-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  background: var(--ink);
+  color: var(--paper);
+  position: relative;
+  overflow: hidden;
+}
+#cover-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 40px,
+    rgba(255,255,255,0.015) 40px,
+    rgba(255,255,255,0.015) 41px
+  );
+}
+#cover-page::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  width: 600px; height: 600px;
+  border: 1px solid rgba(184,137,42,0.12);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.cover-inner {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 660px;
+}
+.cover-ornament {
+  font-size: 2rem;
+  margin-bottom: 16px;
+  opacity: 0.6;
+  letter-spacing: 0.3em;
+}
+.cover-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-family: 'Crimson Pro', serif;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+.cover-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 6vw, 3.8rem);
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+.cover-title em { color: var(--gold); font-style: italic; }
+.cover-subtitle {
+  font-size: 1.1rem;
+  color: rgba(248,244,237,0.6);
+  margin-bottom: 40px;
+  line-height: 1.5;
+}
+.cover-divider {
+  width: 80px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 28px auto;
+}
+.cover-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 32px;
+  text-align: left;
+}
+.cover-field label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(184,137,42,0.8);
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+.cover-field input {
+  width: 100%;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-bottom: 1px solid rgba(184,137,42,0.5);
+  border-radius: 0;
+  padding: 8px 4px;
+  color: var(--paper);
+  font-family: 'Crimson Pro', serif;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.cover-field input:focus { border-bottom-color: var(--gold); }
+.cover-field input::placeholder { color: rgba(248,244,237,0.3); }
+.cover-info {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-left: 3px solid var(--gold);
+  border-radius: 6px;
+  padding: 16px 20px;
+  text-align: left;
+  margin-bottom: 32px;
+  font-size: 0.92rem;
+  color: rgba(248,244,237,0.7);
+  line-height: 1.7;
+}
+.cover-info strong { color: var(--paper); }
+.start-btn {
+  background: var(--gold);
+  color: var(--ink);
+  border: none;
+  padding: 16px 48px;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 20px rgba(184,137,42,0.3);
+}
+.start-btn:hover {
+  background: #d4a030;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 28px rgba(184,137,42,0.4);
+}
+.cover-err {
+  color: #e07070;
+  font-size: 13px;
+  margin-top: 10px;
+  display: none;
+}
+
+/* ── EXAM LAYOUT ── */
+#exam-page { display: none; }
+#results-page { display: none; }
+
+.exam-header {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 2px solid var(--gold);
+}
+.exam-header-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 12px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.exam-header-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.exam-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.exam-prog-text {
+  font-size: 12px;
+  color: rgba(248,244,237,0.6);
+  white-space: nowrap;
+}
+.exam-prog-bar {
+  width: 120px;
+  height: 4px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.exam-prog-fill {
+  height: 100%;
+  background: var(--gold);
+  border-radius: 2px;
+  transition: width 0.4s ease;
+  width: 0%;
+}
+.section-nav-dots {
+  display: flex;
+  gap: 5px;
+}
+.nav-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.nav-dot.done { background: var(--gold); }
+.nav-dot.active { background: var(--paper); transform: scale(1.3); }
+
+/* ── EXAM BODY ── */
+.exam-body {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 40px 28px 100px;
+}
+
+/* ── SECTION DIVIDER ── */
+.section-header {
+  margin: 48px 0 24px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--border);
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+.section-header:first-child { margin-top: 0; }
+.section-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.section-standard-badge {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  padding: 3px 10px;
+  border-radius: 4px;
+  margin-left: auto;
+  white-space: nowrap;
+}
+.sb-r { background: #dce8f5; color: var(--slate); }
+.sb-w { background: #dff0e0; color: var(--sage); }
+.sb-l { background: #f8edcd; color: var(--gold); }
+.sb-s { background: #fce8e6; color: var(--rust); }
+
+/* ── PASSAGE ── */
+.passage-box {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--slate);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 24px 28px;
+  margin-bottom: 24px;
+  position: relative;
+}
+.passage-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.passage-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border-light);
+}
+.passage-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-style: italic;
+  margin-bottom: 4px;
+  color: var(--ink2);
+}
+.passage-meta {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+.passage-text {
+  font-size: 0.97rem;
+  line-height: 1.8;
+  color: var(--ink2);
+}
+.passage-text p { margin-bottom: 12px; }
+.passage-text p:last-child { margin-bottom: 0; }
+.passage-text em { font-style: italic; }
+.line-num {
+  display: inline-block;
+  width: 28px;
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-family: 'Crimson Pro', serif;
+  user-select: none;
+  margin-right: 2px;
+  vertical-align: top;
+  margin-top: 3px;
+}
+.highlight { background: #fef3c7; border-radius: 2px; padding: 0 2px; }
+
+/* ── QUESTION ── */
+.question-block {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin-bottom: 16px;
+  transition: box-shadow 0.2s;
+  position: relative;
+}
+.question-block.answered { border-color: #c5d8c0; }
+.question-block.graded-correct { border-color: var(--correct); background: var(--correct-bg); }
+.question-block.graded-wrong { border-color: var(--wrong); background: var(--wrong-bg); }
+.question-block.graded-partial { border-color: #8a7000; background: var(--pending-bg); }
+
+.q-number {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.q-text {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+.q-text strong { font-weight: 600; color: var(--ink); }
+.q-text em { font-style: italic; }
+
+/* ── MC OPTIONS ── */
+.mc-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mc-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 11px 14px;
+  border: 1.5px solid var(--border-light);
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.15s;
+  background: var(--paper);
+  font-size: 0.96rem;
+  line-height: 1.5;
+}
+.mc-option:hover { border-color: var(--gold); background: var(--gold-pale); }
+.mc-option.selected { border-color: var(--slate); background: #eef2f8; }
+.mc-option.correct-answer { border-color: var(--correct); background: var(--correct-bg); }
+.mc-option.wrong-answer { border-color: var(--wrong); background: var(--wrong-bg); }
+.mc-option.was-correct { border-color: var(--correct); background: var(--correct-bg); }
+.opt-letter {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: 'Playfair Display', serif;
+  flex-shrink: 0;
+  transition: all 0.15s;
+  color: var(--muted);
+  background: white;
+}
+.mc-option.selected .opt-letter {
+  background: var(--slate);
+  border-color: var(--slate);
+  color: white;
+}
+.mc-option.correct-answer .opt-letter, .mc-option.was-correct .opt-letter {
+  background: var(--correct);
+  border-color: var(--correct);
+  color: white;
+}
+.mc-option.wrong-answer .opt-letter {
+  background: var(--wrong);
+  border-color: var(--wrong);
+  color: white;
+}
+
+/* ── SHORT ANSWER ── */
+.sa-textarea {
+  width: 100%;
+  border: 1.5px solid var(--border);
+  border-radius: 7px;
+  padding: 12px 14px;
+  font-family: 'Crimson Pro', serif;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--paper);
+  resize: vertical;
+  min-height: 100px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.sa-textarea:focus { border-color: var(--gold); }
+.sa-hint {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-bottom: 8px;
+  font-style: italic;
+}
+
+/* ── PENDING TEACHER REVIEW ── */
+.teacher-pending {
+  margin-top: 14px;
+  background: #fdf8ec;
+  border: 1.5px dashed #c9a94a;
+  border-radius: 8px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.88rem;
+  color: #6b5500;
+  line-height: 1.55;
+}
+.teacher-pending-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 1px; }
+.teacher-pending strong { color: #4a3800; display: block; margin-bottom: 3px; font-size: 0.9rem; }
+
+/* ── FEEDBACK BOX ── */
+.feedback-box {
+  margin-top: 14px;
+  padding: 12px 16px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  display: none;
+  border-left: 3px solid transparent;
+}
+.feedback-box.show { display: block; }
+.feedback-box.correct { background: var(--correct-bg); border-left-color: var(--correct); color: var(--correct); }
+.feedback-box.wrong { background: var(--wrong-bg); border-left-color: var(--wrong); color: var(--wrong); }
+.feedback-box.partial { background: var(--pending-bg); border-left-color: var(--gold); color: var(--pending); }
+.feedback-explanation { color: var(--ink2); margin-top: 6px; font-size: 0.88rem; }
+
+/* ── SUBMIT BAR ── */
+.exam-footer {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: rgba(28,24,18,0.97);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid rgba(184,137,42,0.4);
+  padding: 12px 28px;
+  z-index: 200;
+}
+.exam-footer-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.footer-info {
+  flex: 1;
+  font-size: 0.85rem;
+  color: rgba(248,244,237,0.5);
+}
+.footer-info strong { color: rgba(248,244,237,0.85); }
+.btn {
+  padding: 10px 24px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-family: 'Crimson Pro', serif;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.btn-gold { background: var(--gold); color: var(--ink); }
+.btn-gold:hover { background: #d4a030; }
+.btn-outline { background: transparent; border: 1.5px solid rgba(255,255,255,0.2); color: rgba(248,244,237,0.7); }
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+.btn-ink { background: var(--ink); color: var(--paper); border: 1.5px solid var(--border); }
+.btn-ink:hover { background: var(--ink2); }
+
+/* ── RESULTS PAGE ── */
+.results-page-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 28px 80px;
+}
+.results-hero {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 48px 32px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.results-hero::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  width: 400px; height: 400px;
+  border: 1px solid rgba(184,137,42,0.1);
+  border-radius: 50%;
+}
+.results-hero-sub {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+.results-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  font-weight: 900;
+  margin-bottom: 8px;
+}
+.results-hero-score {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 10vw, 6rem);
+  font-weight: 900;
+  color: var(--gold);
+  line-height: 1;
+  margin: 20px 0 8px;
+}
+.results-hero-label {
+  font-size: 1rem;
+  color: rgba(248,244,237,0.6);
+}
+.results-mastery-label {
+  display: inline-block;
+  padding: 6px 20px;
+  border-radius: 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 16px;
+}
+
+.results-body { padding: 32px 0; }
+
+.results-domain-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+.rdc-header {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  user-select: none;
+}
+.rdc-color-bar {
+  width: 5px;
+  align-self: stretch;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+.rdc-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  flex: 1;
+}
+.rdc-score-badge {
+  font-size: 1.4rem;
+  font-weight: 700;
+  font-family: 'Playfair Display', serif;
+}
+.rdc-bar-wrap {
+  flex: 2;
+  height: 8px;
+  background: var(--border-light);
+  border-radius: 4px;
+  overflow: hidden;
+  max-width: 160px;
+}
+.rdc-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.7s ease;
+}
+
+.rdc-body { border-top: 1px solid var(--border-light); padding: 0; display: none; }
+.rdc-body.open { display: block; }
+
+.std-result-row {
+  display: grid;
+  grid-template-columns: 140px 1fr 80px;
+  gap: 12px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border-light);
+  align-items: center;
+  font-size: 0.9rem;
+}
+.std-result-row:last-child { border-bottom: none; }
+.std-result-row:nth-child(even) { background: var(--paper); }
+.srr-code { font-weight: 700; font-size: 0.82rem; color: var(--muted); }
+.srr-desc { color: var(--ink2); line-height: 1.4; }
+.mastery-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 12px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: white;
+  white-space: nowrap;
+}
+.mp-1 { background: var(--rust); }
+.mp-2 { background: #b06020; }
+.mp-3 { background: var(--gold); }
+.mp-4 { background: #5a9050; }
+.mp-5 { background: var(--sage); }
+
+.results-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+/* ── REVIEW MODE ── */
+.review-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 4px;
+  margin-left: auto;
+}
+.rt-correct { background: var(--correct-bg); color: var(--correct); }
+.rt-wrong { background: var(--wrong-bg); color: var(--wrong); }
+.rt-partial { background: var(--pending-bg); color: var(--pending); }
+.rt-skipped { background: #f0f0f0; color: var(--muted); }
+
+/* ── SCORE SUMMARY TABLE ── */
+.score-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin: 20px 0;
+  font-size: 0.9rem;
+}
+.score-table th {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-family: 'Crimson Pro', serif;
+  font-weight: 600;
+}
+.score-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-light);
+}
+.score-table tr:last-child td { border-bottom: none; }
+.score-table tr:nth-child(even) td { background: var(--paper); }
+
+/* ── UTILS ── */
+.section-instr {
+  font-size: 0.88rem;
+  color: var(--muted);
+  font-style: italic;
+  margin-bottom: 20px;
+  padding: 10px 14px;
+  background: var(--cream);
+  border-radius: 6px;
+  border-left: 3px solid var(--border);
+}
+
+@media (max-width: 600px) {
+  .exam-body { padding: 24px 16px 100px; }
+  .cover-fields { grid-template-columns: 1fr; }
+  .rubric-levels { grid-template-columns: 1fr 1fr; }
+  .std-result-row { grid-template-columns: 100px 1fr; }
+  .std-result-row > *:last-child { grid-column: 1/-1; }
+  .exam-header-inner { padding: 10px 16px; }
+  .results-page-inner { padding: 0 16px 80px; }
+}
+
+@keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+.question-block { animation: fadeIn 0.3s ease both; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     COVER PAGE
+══════════════════════════════════════════ -->
+<div id="cover-page">
+  <div class="cover-inner">
+    <div class="cover-ornament">❧ ✦ ❧</div>
+    <div class="cover-eyebrow">New Jersey Student Learning Standards · 2023 NJSLS-ELA · Grades 11–12</div>
+    <div class="cover-title">English Language Arts<br><em>Mastery Examination</em></div>
+    <div class="cover-subtitle">Reading · Writing · Language · Speaking &amp; Listening<br>Self-Grading · Standards-Based · 27 Standards</div>
+    <div class="cover-divider"></div>
+    <div class="cover-fields">
+      <div class="cover-field" style="grid-column:1/-1">
+        <label>Student Name (Last, First) *</label>
+        <input type="text" id="cv-name" placeholder="e.g., Smith, Alexandra">
+      </div>
+      <div class="cover-field">
+        <label>Period</label>
+        <input type="text" id="cv-period" placeholder="Period 3">
+      </div>
+      <div class="cover-field">
+        <label>Teacher</label>
+        <input type="text" id="cv-teacher" placeholder="Ms. Johnson">
+      </div>
+      <div class="cover-field">
+        <label>Date</label>
+        <input type="date" id="cv-date">
+      </div>
+    </div>
+    <div class="cover-info">
+      <strong>About this exam:</strong> This assessment contains <strong>54 questions</strong> organized by NJSLA standard across all four ELA domains. Multiple-choice questions grade automatically. Short-answer and constructed-response questions include a rubric for self-scoring. You will receive a mastery level (1–5) per standard, by domain, and an overall score. Results submit automatically to the teacher dashboard when complete.
+      <br><br>
+      Estimated time: <strong>60–90 minutes.</strong> You may use your own judgment on written responses — be honest; this assessment helps your teacher support you.
+    </div>
+    <button class="start-btn" onclick="startExam()">Begin Examination →</button>
+    <div class="cover-err" id="cv-err">Please enter your name to begin.</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     EXAM PAGE
+══════════════════════════════════════════ -->
+<div id="exam-page">
+  <div class="exam-header">
+    <div class="exam-header-inner">
+      <div class="exam-header-title">Grade 11 ELA — NJSLA Exam</div>
+      <div class="exam-progress-wrap">
+        <span class="exam-prog-text" id="prog-text">0 / 54 answered</span>
+        <div class="exam-prog-bar"><div class="exam-prog-fill" id="prog-fill"></div></div>
+      </div>
+      <div class="section-nav-dots" id="nav-dots"></div>
+    </div>
+  </div>
+
+  <div class="exam-body" id="exam-body">
+    <!-- Sections injected by JS -->
+  </div>
+
+  <div class="exam-footer">
+    <div class="exam-footer-inner">
+      <div class="footer-info">
+        <strong id="footer-answered">0</strong> of 54 questions answered
+      </div>
+      <button class="btn btn-outline" onclick="if(confirm('Clear all answers and start over?'))resetExam()">Reset</button>
+      <button class="btn btn-gold" onclick="submitExam()">Submit &amp; Grade →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     RESULTS PAGE
+══════════════════════════════════════════ -->
+<div id="results-page">
+  <div class="results-hero" id="results-hero"></div>
+  <div class="results-page-inner">
+    <div class="results-body" id="results-body"></div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+// EXAM DATA — passages + questions per standard
+// ══════════════════════════════════════════
+
+const EXAM_DATA = [
+
+// ─────────────────────────────────────────
+// SECTION 1: READING — LITERARY TEXT
+// ─────────────────────────────────────────
+{
+  sectionTitle: 'Reading — Literary Text',
+  sectionNum: 'Section I',
+  colorClass: 'sb-r',
+  domainColor: '#2c4a6e',
+  domain: 'Reading',
+  standards: [
+  {
+    id: 'RL.CR',
+    label: 'RL.CR.11–12.1',
+    topic: 'Literary Text',
+    desc: 'Cite textual evidence — explicit & inferential',
+    passage: {
+      title: 'From "The Yellow Wallpaper"',
+      author: 'Charlotte Perkins Gilman, 1892',
+      text: `<p><span class="line-num">1</span> It is very seldom that mere ordinary people like John and myself secure ancestral halls for the summer.</p>
+<p><span class="line-num">2</span> A colonial mansion, a hereditary estate, I would say a haunted house and reach the height of romantic felicity — but that would be asking too much of fate!</p>
+<p><span class="line-num">3</span> Still I will proudly declare that there is something queer about it. Else, why should it be let so cheaply? And why have stood so long untenanted?</p>
+<p><span class="line-num">4</span> John laughs at me, of course, but one expects that in marriage. John is practical in the extreme. He has no patience with faith, an intense horror of superstition, and he scoffs openly at any talk of things not to be felt and seen and put down in figures.</p>
+<p><span class="line-num">5</span> John is a physician, and <em>perhaps</em> — (I would not say it to a living soul, of course, but this is dead paper and a great relief to my own mind) — <em>perhaps</em> that is one reason I do not get well faster.</p>
+<p><span class="line-num">6</span> You see, he does not believe I am sick! And what can one do?</p>
+<p><span class="line-num">7</span> If a physician of high standing, and one's own husband, assures friends and relatives that there is really nothing the matter with one but temporary nervous depression — a slight hysterical tendency — what is one to do?</p>`
+    },
+    questions: [
+      {
+        id: 'RL.CR.1',
+        type: 'mc',
+        text: 'Which statement <strong>best</strong> uses textual evidence to support the inference that the narrator feels powerless?',
+        options: [
+          'The narrator calls the mansion "ancestral" and "hereditary," suggesting old wealth.',
+          '"John laughs at me, of course, but one expects that in marriage" — her resignation to being dismissed reveals her lack of agency.',
+          'The narrator notes the house "stood so long untenanted," implying mystery.',
+          'John is described as a physician, which suggests professional authority.'
+        ],
+        answer: 1,
+        explanation: 'The phrase "one expects that in marriage" reveals the narrator has normalized her dismissal. She doesn\'t resist or question it — this passive acceptance is direct textual evidence of powerlessness. The other options describe setting or character without connecting to powerlessness through inference.'
+      },
+      {
+        id: 'RL.CR.2',
+        type: 'mc',
+        text: 'The narrator\'s italicized repetition of the word <em>perhaps</em> in paragraph 5 most likely serves to:',
+        options: [
+          'Show that she is genuinely uncertain whether John is a good doctor.',
+          'Suggest that she is afraid to commit fully to a thought she is not allowed to voice openly.',
+          'Indicate that she admires John\'s professional status.',
+          'Imply that the narrator believes her illness is imaginary.'
+        ],
+        answer: 1,
+        explanation: 'The italics on "perhaps" — paired with the parenthetical admission that she\'d never say this aloud — shows the narrator hedging a dangerous thought. She suspects John\'s authority is part of the problem but cannot say so directly; the emphasis encodes her suppressed awareness.'
+      }
+    ]
+  },
+  {
+    id: 'RL.CI',
+    label: 'RL.CI.11–12.2',
+    topic: 'Literary Text',
+    desc: 'Two or more themes · development over text',
+    passage: null,
+    passageRef: 'Use the "Yellow Wallpaper" excerpt above.',
+    questions: [
+      {
+        id: 'RL.CI.1',
+        type: 'mc',
+        text: 'Which pair of <strong>themes</strong> is most directly developed across all seven paragraphs of the excerpt?',
+        options: [
+          'The supernatural and the isolation of rural life.',
+          'The suppression of women\'s autonomy and the conflict between reason and emotion.',
+          'The desire for wealth and the fear of social judgment.',
+          'Mental illness as a medical fact and the unreliability of memory.'
+        ],
+        answer: 1,
+        explanation: 'John\'s dismissiveness ("laughs at me," diagnoses her as merely "hysterical") enacts the suppression of women\'s autonomy. His insistence on what can be "put down in figures" against her sense that "something is queer" develops the reason-vs-emotion conflict throughout.'
+      },
+      {
+        id: 'RL.CI.2',
+        type: 'short',
+        text: 'Identify <strong>one theme</strong> present in this excerpt and explain, using <strong>at least two specific details</strong> from the text, how Gilman develops that theme across multiple paragraphs.',
+        rubric: {
+          description: 'Score your response using this rubric:',
+          levels: [
+            { score: 1, label: 'Beginning', desc: 'Names a theme but provides no or only one vague textual reference.' },
+            { score: 2, label: 'Developing', desc: 'Names a theme with one specific detail; limited explanation of development across the text.' },
+            { score: 3, label: 'Proficient', desc: 'Names a theme and uses two specific details with clear explanation of how the theme builds.' },
+            { score: 4, label: 'Mastery', desc: 'Names a theme, cites two or more well-chosen details, and analyzes how development across paragraphs produces complexity or nuance.' }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    id: 'RL.IT',
+    label: 'RL.IT.11–12.3',
+    topic: 'Literary Text',
+    desc: 'Author\'s craft choices — setting, order, character',
+    passage: null,
+    passageRef: 'Use the "Yellow Wallpaper" excerpt above.',
+    questions: [
+      {
+        id: 'RL.IT.1',
+        type: 'mc',
+        text: 'Gilman chooses to introduce the setting (the mansion) <strong>before</strong> introducing the conflict with John. What is the <strong>most significant effect</strong> of this ordering choice?',
+        options: [
+          'It establishes the story\'s gothic atmosphere before revealing its psychological dimension, priming the reader to sense unease before it is named.',
+          'It shows the narrator is more interested in real estate than in her marriage.',
+          'It allows Gilman to describe the house in detail without interrupting the plot.',
+          'It hides the narrator\'s illness from the reader for dramatic effect.'
+        ],
+        answer: 0,
+        explanation: 'Beginning with the "queer" ancestral mansion builds an atmosphere of uncanny wrongness. Only after this unease is established does the deeper source — John\'s dismissal of her — emerge. This ordering causes the reader to interpret John\'s control as another layer of confinement, connected to the house itself.'
+      },
+      {
+        id: 'RL.IT.2',
+        type: 'mc',
+        text: 'The narrator describes her journal as "dead paper" (paragraph 5). How does this <strong>characterization detail</strong> develop our understanding of her situation?',
+        options: [
+          'It shows she thinks writing is a waste of time.',
+          'It reveals she writes only in secret and considers the page safer than speech — the only space where she can be honest.',
+          'It suggests she is a professional writer who has lost her inspiration.',
+          'It implies she believes the paper is haunted, like the mansion.'
+        ],
+        answer: 1,
+        explanation: '"Dead paper" — paper that cannot hear, judge, or report her — is the only safe confidant she has. This detail reveals the depth of her silencing: she cannot speak to living people but must confide in something inert. This powerfully characterizes the isolation produced by her husband\'s authority.'
+      }
+    ]
+  },
+  {
+    id: 'RL.TS',
+    label: 'RL.TS.11–12.4',
+    topic: 'Literary Text',
+    desc: 'Text structure — effectiveness & aesthetic impact',
+    passage: {
+      title: 'From "Do Not Go Gentle into That Good Night"',
+      author: 'Dylan Thomas, 1951',
+      text: `<p><span class="line-num">1</span> Do not go gentle into that good night,</p>
+<p><span class="line-num">2</span> Old age should burn and rave at close of day;</p>
+<p><span class="line-num">3</span> Rage, rage against the dying of the light.</p>
+<p><span class="line-num">4</span><br>Though wise men at their end know dark is right,</p>
+<p><span class="line-num">5</span> Because their words had forked no lightning they</p>
+<p><span class="line-num">6</span> Do not go gentle into that good night.</p>
+<p><span class="line-num">7</span><br>Good men, the last wave by, crying how bright</p>
+<p><span class="line-num">8</span> Their frail deeds might have danced in a green bay,</p>
+<p><span class="line-num">9</span> Rage, rage against the dying of the light.</p>
+<p><span class="line-num">10</span><br>And you, my father, there on the sad height,</p>
+<p><span class="line-num">11</span> Curse, bless, me now with your fierce tears, I pray.</p>
+<p><span class="line-num">12</span> Do not go gentle into that good night.</p>
+<p><span class="line-num">13</span> Rage, rage against the dying of the light.</p>`
+    },
+    questions: [
+      {
+        id: 'RL.TS.1',
+        type: 'mc',
+        text: 'This poem uses a <strong>villanelle</strong> structure — 19 lines with two refrains that repeat throughout. How does this structural choice contribute to the poem\'s <strong>overall meaning</strong>?',
+        options: [
+          'The repetition mirrors the exhausting, relentless nature of grief and the urgency of the speaker\'s plea — the insistence of the form enacts the insistence of the argument.',
+          'The structure makes the poem easier to memorize, showing Thomas valued accessibility.',
+          'The two-refrain structure creates confusion about which line is most important.',
+          'The repetition provides comic relief by making the poem predictable.'
+        ],
+        answer: 0,
+        explanation: 'The villanelle\'s compulsory repetition of "Do not go gentle" and "Rage, rage" formally mirrors the speaker\'s obsessive, desperate plea. The structure doesn\'t just contain the argument — it enacts it. The reader feels, through form, the same refusal to release that the speaker demands of his father.'
+      },
+      {
+        id: 'RL.TS.2',
+        type: 'mc',
+        text: 'Thomas ends the poem by directly addressing his father (lines 10–13) rather than continuing with the abstract categories of men (wise, good). What is the <strong>aesthetic effect</strong> of this structural choice?',
+        options: [
+          'It reveals that Thomas had forgotten about his father until the final stanza.',
+          'It shifts the poem from universal meditation to intimate personal plea, making the abstract stakes suddenly and devastatingly personal for both speaker and reader.',
+          'It weakens the poem by making it too specific.',
+          'It signals that the previous stanzas were fictional and only this stanza is true.'
+        ],
+        answer: 1,
+        explanation: 'Saving the direct address for last is a masterstroke of structure: Thomas builds a universal argument through types of men, then in the final stanza collapses that universality into one heartbreaking "you." The abstract becomes achingly specific — the effect is emotional intensification that could not have been achieved by beginning personally.'
+      }
+    ]
+  },
+  {
+    id: 'RL.PP',
+    label: 'RL.PP.11–12.5',
+    topic: 'Literary Text',
+    desc: 'Perspectives/lenses — compare two or more texts',
+    passage: {
+      title: 'Two Perspectives on Silence',
+      author: '',
+      text: `<p><strong>Text A — From "Phenomenal Woman" by Maya Angelou (1978)</strong></p>
+<p><span class="line-num">1</span> <em>Pretty women wonder where my secret lies. / I'm not cute or built to suit a fashion model's size / But when I start to tell them, / They think I'm telling lies. / I say, / It's in the reach of my arms, / The span of my hips, / The stride of my step, / The curl of my lips.</em></p>
+<p>&nbsp;</p>
+<p><strong>Text B — From "Still I Rise" by Maya Angelou (1978)</strong></p>
+<p><span class="line-num">9</span> <em>You may write me down in history / With your bitter, twisted lies, / You may trod me in the very dirt / But still, like dust, I'll rise.</em></p>`
+    },
+    questions: [
+      {
+        id: 'RL.PP.1',
+        type: 'mc',
+        text: 'Both poems present perspectives on <strong>how Black women navigate others\' perceptions</strong>. Which statement best evaluates the <strong>more cogent viewpoint</strong> across the two texts?',
+        options: [
+          '"Still I Rise" offers the more persuasive perspective because its direct address to oppressors names the power dynamic explicitly.',
+          '"Phenomenal Woman" offers the more cogent viewpoint because it focuses on internal strength without requiring an audience of oppressors.',
+          'Neither poem presents a compelling argument because both rely on repetition.',
+          'Both poems have identical perspectives, so no meaningful comparison is possible.'
+        ],
+        answer: 0,
+        explanation: 'A strong response defends a choice with reasoning. "Still I Rise" directly confronts the mechanisms of oppression (history-writing, being trodden down) and asserts survival against a named "you," making the power dynamic and the speaker\'s resilience both explicit and confrontational. "Phenomenal Woman" is powerful but more inward-facing. However, a well-argued case for option B is also defensible — the key is the reasoning.'
+      },
+      {
+        id: 'RL.PP.2',
+        type: 'short',
+        text: 'Compare how the two Angelou poems present a perspective on <strong>self-worth in the face of external judgment</strong>. Which poem makes the stronger or more nuanced case, and why? Use specific evidence from both texts.',
+        rubric: {
+          description: 'Score your response:',
+          levels: [
+            { score: 1, label: 'Beginning', desc: 'Summarizes one or both poems without comparing perspectives.' },
+            { score: 2, label: 'Developing', desc: 'Compares the two poems but relies on plot summary; limited use of evidence.' },
+            { score: 3, label: 'Proficient', desc: 'Compares both perspectives using specific evidence from each text; makes a justified claim about which is more cogent.' },
+            { score: 4, label: 'Mastery', desc: 'Insightful comparison with precise evidence from both texts; evaluates rhetorical and thematic differences; defends a nuanced claim about relative strength.' }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    id: 'RL.MF',
+    label: 'RL.MF.11–12.6',
+    topic: 'Literary Text',
+    desc: 'Synthesize across multiple sources and formats',
+    passage: {
+      title: 'Two Texts on Duty and Choice',
+      author: '',
+      text: `<p><strong>Text A — From "Antigone" by Sophocles (translated excerpt)</strong></p>
+<p><span class="line-num">1</span> <em>CREON: And you dared to defy the law?</em></p>
+<p><span class="line-num">2</span> <em>ANTIGONE: Yes, because I did not believe that Zeus had issued that law, nor that Justice, who dwells with the gods below, had defined such laws for men. Nor did I think your edicts so powerful that you, a mere mortal, could override the unwritten, unfailing laws of the gods.</em></p>
+<p>&nbsp;</p>
+<p><strong>Text B — From "Letter from Birmingham Jail" by Dr. Martin Luther King Jr. (1963)</strong></p>
+<p><span class="line-num">6</span> <em>One has not only a legal but a moral responsibility to obey just laws. Conversely, one has a moral responsibility to disobey unjust laws. I would agree with St. Augustine that "an unjust law is no law at all."</em></p>`
+    },
+    questions: [
+      {
+        id: 'RL.MF.1',
+        type: 'mc',
+        text: 'Synthesizing both texts, which statement <strong>best captures an interpretation that goes beyond what either text states alone</strong>?',
+        options: [
+          'Both texts are about disobeying laws, so they are essentially saying the same thing.',
+          'Both texts suggest that human law has legitimate authority only when it aligns with a higher moral or divine order — and that the individual conscience is the measure of that alignment.',
+          'Antigone acts emotionally while King acts rationally, making King\'s argument stronger.',
+          'The texts are from different periods and cannot be meaningfully compared.'
+        ],
+        answer: 1,
+        explanation: 'This goes beyond either text\'s explicit statement: Antigone invokes "the gods" and King invokes moral law, but the synthesis reveals both are arguing that the individual conscience — not the state — is the ultimate arbiter of legitimate authority. Neither text says this directly; the interpretation emerges from reading both together.'
+      },
+      {
+        id: 'RL.MF.2',
+        type: 'mc',
+        text: 'Both Antigone and King justify disobedience using an appeal to a law above human law. Which term <strong>best describes</strong> this rhetorical strategy?',
+        options: [
+          'Ad hominem — attacking the character of those in power.',
+          'Appeal to higher authority / natural law — grounding human law in a transcendent moral standard.',
+          'Straw man — misrepresenting the law to make it easier to reject.',
+          'Bandwagon — arguing that others would make the same choice.'
+        ],
+        answer: 1,
+        explanation: 'Both speakers explicitly ground their defiance in a law above human authority: Antigone cites "the gods" and King cites moral and divine law. This is a classic natural law argument — the appeal to a transcendent standard as the basis for rejecting unjust human edicts.'
+      }
+    ]
+  },
+  {
+    id: 'RL.CT',
+    label: 'RL.CT.11–12.8',
+    topic: 'Literary Text',
+    desc: 'Historical & literary significance — rhetorical features',
+    passage: null,
+    passageRef: 'Refer to the "Letter from Birmingham Jail" excerpt and the "Antigone" excerpt from the previous section.',
+    questions: [
+      {
+        id: 'RL.CT.1',
+        type: 'mc',
+        text: 'King\'s "Letter from Birmingham Jail" and Antigone\'s speech both belong to a tradition of texts that argue for the primacy of moral law over civil law. Which statement best reflects their <strong>shared rhetorical feature</strong>?',
+        options: [
+          'Both use extended metaphor as their primary persuasive device.',
+          'Both use ethos — appealing to a moral authority (gods / divine justice) that is greater than the human authority they are defying.',
+          'Both use humor to undermine the authority they oppose.',
+          'Both argue that all laws are unjust and should be abolished.'
+        ],
+        answer: 1,
+        explanation: 'Ethos built through higher authority: Antigone\'s credibility comes from her alignment with divine law; King\'s from his grounding in moral theology and natural law. Neither dismisses all human law — both distinguish between just and unjust law — and both derive their persuasive authority from claiming alignment with a higher order.'
+      },
+      {
+        id: 'RL.CT.2',
+        type: 'short',
+        text: 'Analyze how <strong>historical and literary context</strong> shapes the meaning and rhetorical impact of <em>one</em> of these two texts. What does knowing the context add to a reader\'s understanding of the text\'s purpose and significance? Use at least one specific detail.',
+        rubric: {
+          description: 'Score your response:',
+          levels: [
+            { score: 1, label: 'Beginning', desc: 'Mentions context without connecting it to the text\'s meaning or purpose.' },
+            { score: 2, label: 'Developing', desc: 'Names a relevant historical context with a general connection to the text.' },
+            { score: 3, label: 'Proficient', desc: 'Explains how a specific historical or literary context shapes meaning or rhetorical purpose with a clear textual connection.' },
+            { score: 4, label: 'Mastery', desc: 'Analyzes how context illuminates the text\'s significance, audience, and rhetorical choices with precision and insight.' }
+          ]
+        }
+      }
+    ]
+  }
+  ]
+},
+
+// ─────────────────────────────────────────
+// SECTION 2: READING — INFORMATIONAL TEXT
+// ─────────────────────────────────────────
+{
+  sectionTitle: 'Reading — Informational Text',
+  sectionNum: 'Section II',
+  colorClass: 'sb-r',
+  domainColor: '#2c4a6e',
+  domain: 'Reading',
+  standards: [
+  {
+    id: 'RI.CR',
+    label: 'RI.CR.11–12.1',
+    topic: 'Informational Text',
+    desc: 'Cite evidence — informational text',
+    passage: {
+      title: 'From "Why the Brain Is Not a Computer"',
+      author: 'Adapted from a scientific essay, 2021',
+      text: `<p><span class="line-num">1</span> For decades, the dominant metaphor in cognitive science has been the brain-as-computer: inputs arrive, get processed by algorithms encoded in neural "hardware," and outputs are produced. This metaphor has been enormously productive — it generated hypotheses, drove research, and gave psychologists a shared vocabulary.</p>
+<p><span class="line-num">2</span> But metaphors can also imprison. The computer metaphor tempts researchers to ask: where is the program? Where is the memory file? These are category errors. Computers are programmed; brains are not. Computers store discrete data in specific locations; neurons store nothing individually — memory is distributed, reconstructive, and context-dependent.</p>
+<p><span class="line-num">3</span> More fundamentally, brains evolved. No engineer designed them; no code was written. The brain\'s "solutions" to problems of survival, sociality, and pattern recognition are shaped by millions of years of selection pressure, not by logical design. To understand the brain, we may need metaphors drawn from biology and ecology — not from software engineering.</p>`
+    },
+    questions: [
+      {
+        id: 'RI.CR.1',
+        type: 'mc',
+        text: 'Which sentence from the passage provides the <strong>strongest textual evidence</strong> that the author believes the computer metaphor is actively harmful to neuroscience?',
+        options: [
+          '"This metaphor has been enormously productive — it generated hypotheses, drove research..."',
+          '"But metaphors can also imprison... These are category errors."',
+          '"The brain\'s \'solutions\' to problems of survival, sociality, and pattern recognition are shaped by millions of years of selection pressure."',
+          '"For decades, the dominant metaphor in cognitive science has been the brain-as-computer."'
+        ],
+        answer: 1,
+        explanation: '"Metaphors can also imprison" is the clearest signal that the metaphor is harmful, not just limited. "Category errors" goes further — it says the metaphor doesn\'t just mislead, it causes researchers to ask fundamentally wrong questions. The other options describe the metaphor\'s history or the alternative, not its harm.'
+      },
+      {
+        id: 'RI.CR.2',
+        type: 'mc',
+        text: 'The author argues that brains "evolved" and are not "programmed." Which inference is <strong>best supported</strong> by the explicit statements in paragraph 3?',
+        options: [
+          'The author believes computers will eventually be as complex as brains.',
+          'Studying the brain requires methodological approaches rooted in evolutionary biology rather than computer science.',
+          'Memory is stored in specific brain locations, similar to RAM.',
+          'The brain is inferior to a computer because it was not logically designed.'
+        ],
+        answer: 1,
+        explanation: 'Paragraph 3 explicitly calls for "metaphors drawn from biology and ecology" because the brain evolved — this directly implies that the methodologies (and metaphors) of computer science are structurally mismatched to biology\'s subject. Option C contradicts paragraph 2; options A and D are not supported by the text.'
+      }
+    ]
+  },
+  {
+    id: 'RI.AA',
+    label: 'RI.AA.11–12.7',
+    topic: 'Informational Text',
+    desc: 'Evaluate reasoning in seminal texts',
+    passage: {
+      title: 'From "Speech at the Women\'s Rights Convention" (Seneca Falls Declaration)',
+      author: 'Elizabeth Cady Stanton, 1848 (adapted)',
+      text: `<p><span class="line-num">1</span> We hold these truths to be self-evident: that all men and women are created equal; that they are endowed by their Creator with certain inalienable rights; that among these are life, liberty, and the pursuit of happiness.</p>
+<p><span class="line-num">2</span> The history of mankind is a history of repeated injuries and usurpations on the part of man toward woman, having in direct object the establishment of an absolute tyranny over her. To prove this, let facts be submitted to a candid world.</p>
+<p><span class="line-num">3</span> He has never permitted her to exercise her inalienable right to the elective franchise. He has compelled her to submit to laws in the formation of which she had no voice. He has withheld from her rights which are given to the most ignorant and degraded men.</p>`
+    },
+    questions: [
+      {
+        id: 'RI.AA.1',
+        type: 'mc',
+        text: 'Stanton opens by echoing the Declaration of Independence, then pivots to a list of grievances. What is the <strong>logical structure</strong> of her argument?',
+        options: [
+          'She uses inductive reasoning — gathering specific evidence to prove a general claim.',
+          'She establishes a premise her audience already accepts (all are created equal), then demonstrates that current law violates that premise, making the conclusion logically inescapable.',
+          'She uses a false dilemma — arguing that either women get rights or tyranny continues.',
+          'She relies primarily on emotional appeals (pathos) without logical structure.'
+        ],
+        answer: 1,
+        explanation: 'This is a deductive argument: premise 1 (all people are created equal — taken directly from the founding document her audience reveres), premise 2 (women are denied equal treatment — proven by the list of facts), conclusion (this is tyranny and must be remedied). The rhetorical power comes from using the founders\' own logic against a society that claimed to follow it.'
+      },
+      {
+        id: 'RI.AA.2',
+        type: 'short',
+        text: 'Evaluate the <strong>effectiveness of Stanton\'s reasoning</strong>. What is the strongest element of her argument, and is there any limitation or assumption that weakens it? Cite specific evidence.',
+        rubric: {
+          description: 'Score your response:',
+          levels: [
+            { score: 1, label: 'Beginning', desc: 'Identifies the argument but does not evaluate its reasoning or logic.' },
+            { score: 2, label: 'Developing', desc: 'Makes a general claim about the argument\'s strength with limited textual support.' },
+            { score: 3, label: 'Proficient', desc: 'Identifies a strong element and a limitation with specific textual evidence for each.' },
+            { score: 4, label: 'Mastery', desc: 'Analyzes the rhetorical and logical structure precisely; evaluates both strength and limitation with nuanced textual evidence and awareness of historical context.' }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    id: 'RI.CT',
+    label: 'RI.CT.11–12.8',
+    topic: 'Informational Text',
+    desc: 'Historical & scientific significance — primary sources',
+    passage: null,
+    passageRef: 'Refer to the Stanton excerpt above and recall the King excerpt from Section I.',
+    questions: [
+      {
+        id: 'RI.CT.1',
+        type: 'mc',
+        text: 'Both the Stanton Declaration and King\'s "Letter from Birmingham Jail" are <strong>primary source documents of historical significance</strong>. Which statement <strong>best</strong> explains how knowing their original purpose enriches a reader\'s understanding?',
+        options: [
+          'Knowing the authors were famous makes their arguments more persuasive.',
+          'Both documents were written as direct interventions in active political struggles — understanding this context reveals that their rhetorical choices (audience, tone, evidence) are shaped by immediate tactical goals, not just abstract principle.',
+          'The documents become historically significant only after the causes they supported succeeded.',
+          'Primary source documents are always more reliable than secondary sources.'
+        ],
+        answer: 1,
+        explanation: 'The purpose of analyzing primary sources in historical context is precisely this: both Stanton and King were writing for specific audiences at specific moments of conflict. This context shapes their choices — King addresses white moderates; Stanton echoes the Declaration to shame its inheritors. The rhetoric is tactical, and context reveals that tactical dimension.'
+      },
+      {
+        id: 'RI.CT.2',
+        type: 'mc',
+        text: 'The sentence "He has withheld from her rights which are given to the most ignorant and degraded men" (paragraph 3) is significant because:',
+        options: [
+          'It shows Stanton believed uneducated men were unworthy of rights.',
+          'It reveals the internal contradiction of a democracy that grants rights to all men regardless of ability but denies them to women — making the discrimination appear arbitrary and indefensible on its own terms.',
+          'It provides statistical evidence about literacy rates in 1848.',
+          'It suggests Stanton was arguing for restrictions on who could vote.'
+        ],
+        answer: 1,
+        explanation: 'This is Stanton\'s sharpest logical move: she doesn\'t say "ignorant men shouldn\'t have rights" — she uses the fact that they DO have rights to expose the gender-based exclusion as pure discrimination. It is not about merit; it is about sex. The argument exposes the system\'s own contradictions.'
+      }
+    ]
+  }
+  ]
+},
+
+// ─────────────────────────────────────────
+// SECTION 3: WRITING
+// ─────────────────────────────────────────
+{
+  sectionTitle: 'Writing',
+  sectionNum: 'Section III',
+  colorClass: 'sb-w',
+  domainColor: '#4a6741',
+  domain: 'Writing',
+  standards: [
+  {
+    id: 'W.AW',
+    label: 'W.AW.11–12.1',
+    topic: 'Argument Writing',
+    desc: 'Write arguments — claims, reasoning, evidence, counterclaims',
+    passage: null,
+    questions: [
+      {
+        id: 'W.AW.1',
+        type: 'mc',
+        text: 'A student writes: <em>"Social media is bad for teenagers because it makes them feel bad about themselves."</em> Which revision <strong>best</strong> transforms this into a precise, college-ready argument claim?',
+        options: [
+          '"Social media is really bad for teenagers and should be banned."',
+          '"Algorithmic social media platforms, by prioritizing engagement over well-being, systematically expose adolescents to social comparison cues that measurably increase rates of depression and anxiety."',
+          '"Some teenagers feel bad because of social media, but not all of them do."',
+          '"Social media has both positive and negative effects on teenagers."'
+        ],
+        answer: 1,
+        explanation: 'The revised claim is precise (names the mechanism: algorithmic design; social comparison cues), arguable (makes a causal claim), significant (names specific measurable harms), and distinguishes itself from alternate claims. Options A, C, and D are vague, concessive, or refuse to take a position.'
+      },
+      {
+        id: 'W.AW.2',
+        type: 'mc',
+        text: 'Which paragraph <strong>best</strong> develops a counterclaim while maintaining the original argument?',
+        options: [
+          '"Some people might disagree with my argument, but they are wrong because the evidence is clear."',
+          '"Proponents of social media argue that it fosters connection and community, especially for isolated youth — a genuine benefit. However, these social gains are undermined when the same platforms optimize for time-on-app rather than meaningful connection, converting community into compulsive consumption."',
+          '"Not everyone thinks social media is bad. Some people like it. But I still think it is harmful."',
+          '"There is no real counterargument to this claim because the research is definitive."'
+        ],
+        answer: 1,
+        explanation: 'Option B acknowledges the counterclaim fairly and specifically ("fosters connection... for isolated youth"), gives it genuine credit, but then refutes it by identifying a specific structural mechanism (optimization for time-on-app) that undermines the benefit. This is the anatomy of a strong counterargument: grant, then refute with reasoning.'
+      },
+      {
+        id: 'W.AW.3',
+        type: 'short',
+        text: 'Write a <strong>focused argument paragraph</strong> (6–10 sentences) on the following prompt: <em>Should classic works with problematic content be taught in high school English classes?</em> Your paragraph must include: (1) a clear, specific claim, (2) at least one piece of reasoning or evidence, (3) a brief acknowledgment and refutation of a counterclaim, and (4) a concluding sentence that reinforces your argument.',
+        rubric: {
+          description: 'Score your argument paragraph:',
+          levels: [
+            { score: 1, label: 'Beginning', desc: 'States a position but lacks clear claim, evidence, or engagement with a counterclaim.' },
+            { score: 2, label: 'Developing', desc: 'Has a claim and some evidence; counterclaim is present but not effectively refuted; limited transitions.' },
+            { score: 3, label: 'Proficient', desc: 'Clear claim, relevant evidence or reasoning, a refuted counterclaim, and a logical conclusion with appropriate academic tone.' },
+            { score: 4, label: 'Mastery', desc: 'Precise, nuanced claim; compelling evidence or reasoning; counterclaim fairly represented and effectively refuted; sophisticated transitions and formal academic style; conclusion articulates broader significance.' }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    id: 'W.IW',
+    label: 'W.IW.11–12.2',
+    topic: 'Informational Writing',
+    desc: 'Inform/explain — complex ideas, precise vocabulary',
+    passage: null,
+    questions: [
+      {
+        id: 'W.IW.1',
+        type: 'mc',
+        text: 'Which introductory sentence most effectively <strong>introduces a complex informational topic</strong> for a college-level audience?',
+        options: [
+          '"In this essay, I will explain climate change and why it is a big problem."',
+          '"Climate change, driven by the accumulation of greenhouse gases in the atmosphere, represents not merely an environmental challenge but a fundamental disruption of the economic, ecological, and social systems on which human civilization depends."',
+          '"Climate change is when the Earth gets warmer because of pollution."',
+          '"Many people have different opinions about climate change, which is a controversial topic."'
+        ],
+        answer: 1,
+        explanation: 'Option B introduces the topic with precise domain-specific vocabulary (greenhouse gases, accumulation), establishes complexity (not merely environmental but systemic), and signals the scope of the explanation to follow — all markers of college-level informational writing. The other options are vague, simplistic, or avoid taking an analytical position.'
+      },
+      {
+        id: 'W.IW.2',
+        type: 'mc',
+        text: 'A student writes: <em>"The French Revolution had many causes."</em> Which revision best demonstrates the informational writing standard\'s requirement to <strong>develop the topic thoroughly</strong>?',
+        options: [
+          '"The French Revolution had lots of causes, including things people were upset about."',
+          '"The French Revolution emerged from a convergence of fiscal collapse, Enlightenment-fueled political theory, and a famine that reduced bread availability by nearly 80%, making 1789 simultaneously an economic crisis, an ideological revolution, and a hunger revolt."',
+          '"Some historians think the French Revolution was caused by financial problems."',
+          '"The French Revolution had many causes, but we will only look at a few of them here."'
+        ],
+        answer: 1,
+        explanation: 'Option B names three specific, distinct causes with domain vocabulary (fiscal collapse, Enlightenment political theory), includes a concrete quantitative detail (80% bread shortage), and synthesizes them into an interpretive frame ("simultaneously... an economic crisis, an ideological revolution, and a hunger revolt"). This is thorough development, not vague enumeration.'
+      }
+    ]
+  },
+  {
+    id: 'W.NW',
+    label: 'W.NW.11–12.3',
+    topic: 'Narrative Writing',
+    desc: 'Narrative technique — pacing, dialogue, sensory detail',
+    passage: null,
+    questions: [
+      {
+        id: 'W.NW.1',
+        type: 'mc',
+        text: 'Which paragraph <strong>best demonstrates mastery-level narrative technique</strong>?',
+        options: [
+          '"She walked into the room. It was dark. She was nervous. She looked around. Nobody was there."',
+          '"She paused at the threshold, one hand braced against the doorframe. Inside, the room held the particular silence of a place recently vacated — the kind that still carries the shape of whoever had been there. On the floor: a glass, tilted but not spilled. She didn\'t go in."',
+          '"She entered the dark room nervously, looking around for anyone, but the room was empty and quiet."',
+          '"The character entered the room and felt scared because it was a scary place at night."'
+        ],
+        answer: 1,
+        explanation: 'Option B uses precise sensory and spatial detail (threshold, doorframe, tilted glass), crafted pacing (the "particular silence of a place recently vacated"), and implication rather than statement ("she didn\'t go in" — the restrained ending creates more tension than any explicit statement of fear). The other options tell rather than show.'
+      },
+      {
+        id: 'W.NW.2',
+        type: 'short',
+        text: 'Write a <strong>narrative opening paragraph</strong> (5–8 sentences) that: (1) establishes a specific setting with sensory detail, (2) introduces a character through action or observation rather than description, and (3) creates tension, mystery, or forward momentum without resolving it.',
+        rubric: {
+          description: 'Score your narrative paragraph:',
+          levels: [
+            { score: 1, label: 'Beginning', desc: 'Setting is vague; character is described rather than shown; no narrative tension.' },
+            { score: 2, label: 'Developing', desc: 'Some sensory detail; character is partially revealed through action; tension is stated rather than built.' },
+            { score: 3, label: 'Proficient', desc: 'Specific sensory detail; character revealed through action or observation; effective forward momentum.' },
+            { score: 4, label: 'Mastery', desc: 'Vivid, precise sensory and spatial detail; character powerfully implied through behavior; pacing creates genuine tension; language is crafted and memorable.' }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    id: 'W.WP',
+    label: 'W.WP.11–12.4',
+    topic: 'Writing Process',
+    desc: 'Revise, edit, track progress — style manuals',
+    passage: null,
+    questions: [
+      {
+        id: 'W.WP.1',
+        type: 'mc',
+        text: 'A student\'s first draft reads: <em>"The book was really good and I liked how it made me think about important stuff in life."</em> During revision, which should be the student\'s <strong>first priority</strong>?',
+        options: [
+          'Fixing the spelling of "really."',
+          'Replacing vague language ("good," "important stuff") with specific analytical claims about what the book does and why it matters.',
+          'Making the sentence shorter.',
+          'Changing the first-person "I" to third person.'
+        ],
+        answer: 1,
+        explanation: 'The most significant revision need is replacing vague evaluative language with specific analytical claims. This is a substantive revision — the kind the W.WP standard emphasizes. Spell-check and surface-level changes are editing, not revision; they should come after the content has been strengthened.'
+      },
+      {
+        id: 'W.WP.2',
+        type: 'mc',
+        text: 'In MLA format, which citation is correctly formatted for a <strong>direct quotation from a print book</strong>?',
+        options: [
+          'According to Toni Morrison, "The function of freedom is to free someone else" (Morrison 2019).',
+          'Morrison states, "The function of freedom is to free someone else" (Morrison 116).',
+          'Toni Morrison wrote "The function of freedom is to free someone else." in her book.',
+          'The quote "The function of freedom is to free someone else" was said by Toni Morrison.'
+        ],
+        answer: 1,
+        explanation: 'MLA in-text citation for a print book uses the author\'s last name and page number: (Morrison 116). No year is included in MLA (that\'s APA). The author\'s name is introduced in the signal phrase, so it is not repeated in the parenthetical. Options A, C, and D all violate MLA conventions.'
+      }
+    ]
+  },
+  {
+    id: 'W.WR',
+    label: 'W.WR.11–12.5',
+    topic: 'Research',
+    desc: 'Research projects — synthesize sources',
+    passage: null,
+    questions: [
+      {
+        id: 'W.WR.1',
+        type: 'mc',
+        text: 'A student researching "the impact of social media on political polarization" finds that most sources agree it increases polarization, but two recent studies show mixed results. What should the student do?',
+        options: [
+          'Ignore the mixed studies because they contradict the majority view.',
+          'Narrow or revise the research question and incorporate the mixed findings — perhaps asking: "Under what conditions does social media increase vs. reduce polarization?" This acknowledges complexity.',
+          'Choose whichever position is easiest to argue and find sources only for that side.',
+          'Cite the mixed studies but dismiss them as outliers without engaging their findings.'
+        ],
+        answer: 1,
+        explanation: 'W.WR.11–12.5 specifically requires students to "narrow or broaden the inquiry when appropriate" and "synthesize multiple sources," including those that complicate the thesis. Good research acknowledges contradictory findings and uses them to develop a more precise, defensible question — not to avoid complexity.'
+      },
+      {
+        id: 'W.WR.2',
+        type: 'mc',
+        text: 'Which best describes the <strong>difference between summarizing and synthesizing</strong> sources in a research essay?',
+        options: [
+          'Summarizing means citing sources correctly; synthesizing means paraphrasing them.',
+          'Summarizing restates what individual sources say; synthesizing integrates multiple sources to develop an original analytical point that goes beyond any single source.',
+          'Synthesizing is used only in science writing; summarizing is used in humanities.',
+          'There is no meaningful difference — both mean to restate source material.'
+        ],
+        answer: 1,
+        explanation: 'Synthesis is a higher-order skill: it does not simply report what sources say but uses them together to build an original argument or insight. A summary tells you what Source A says; a synthesis uses Sources A, B, and C in relationship to each other to make a point that none of them makes independently.'
+      }
+    ]
+  },
+  {
+    id: 'W.SE',
+    label: 'W.SE.11–12.6',
+    topic: 'Sources & Evidence',
+    desc: 'Gather authoritative sources — evaluate, integrate, cite',
+    passage: null,
+    questions: [
+      {
+        id: 'W.SE.1',
+        type: 'mc',
+        text: 'A student finds an article on a personal blog that argues vaccines cause autism. The article cites no sources and was written in 2010. How should the student evaluate this source?',
+        options: [
+          'Use it because the author clearly feels strongly about the topic.',
+          'Reject it: the claim contradicts the scientific consensus, the source is neither authoritative nor peer-reviewed, no evidence is cited, and the publication is a personal blog with no editorial standards.',
+          'Use it to represent "both sides" of the debate.',
+          'Use it if the student agrees with the argument.'
+        ],
+        answer: 1,
+        explanation: 'W.SE.11–12.6 requires students to "assess the strengths and limitations of each source in terms of task, purpose, and audience." This source fails on authority (blog, unnamed author), credibility (contradicts scientific consensus, no citations), and timeliness (2010 for a medical claim). Including it as a "side" would misrepresent scientific consensus.'
+      },
+      {
+        id: 'W.SE.2',
+        type: 'mc',
+        text: 'Which sentence <strong>best integrates</strong> a source quotation into a research argument without plagiarism or awkward dropping?',
+        options: [
+          '"Poverty affects education." (Smith, 2020, p. 47)',
+          '"Economic inequality shapes academic outcomes in measurable ways. As Smith argues, \'children in the lowest income quartile are 60% less likely to complete college\' (47) — a disparity that compounds across generations when educational access remains stratified by zip code."',
+          '"Smith said \'children in the lowest income quartile are 60% less likely to complete college.\'"',
+          '"It has been said that poverty and education are related (Smith)."'
+        ],
+        answer: 1,
+        explanation: 'Option B introduces the claim in the student\'s own analytical voice, uses a signal phrase to introduce the source, integrates the quotation fluidly, provides the citation correctly (MLA), and extends the evidence with the student\'s own analysis. Options A and D drop quotes without context; option C is bare attribution without analytical framing.'
+      }
+    ]
+  },
+  {
+    id: 'W.RW',
+    label: 'W.RW.11–12.7',
+    topic: 'Writing Routine',
+    desc: 'Write routinely for varied purposes and time frames',
+    passage: null,
+    questions: [
+      {
+        id: 'W.RW.1',
+        type: 'mc',
+        text: 'Which writing task is <strong>best suited to an extended research timeline</strong> rather than a single-sitting draft?',
+        options: [
+          'A journal entry reflecting on a class discussion.',
+          'A text-based analytical essay synthesizing five scholarly articles on the causes of World War I.',
+          'A quick-write responding to a reading passage.',
+          'A one-paragraph summary of a documentary you just watched.'
+        ],
+        answer: 1,
+        explanation: 'W.RW.11–12.7 distinguishes between extended time frames (for research, reflection, revision) and shorter frames (single sitting or a day or two). Synthesizing five scholarly articles requires source evaluation, reading, note-taking, drafting, and revision — appropriate for an extended timeline. The other tasks are well-suited to shorter writing windows.'
+      },
+      {
+        id: 'W.RW.2',
+        type: 'short',
+        text: 'In 4–6 sentences, explain what <strong>effective writing routine looks like for a high school student</strong> preparing a major research paper. What specific practices help writers produce strong work over an extended timeline? Be specific.',
+        rubric: {
+          description: 'Score your response:',
+          levels: [
+            { score: 1, label: 'Beginning', desc: 'Lists vague practices (e.g., "plan and write") without specificity.' },
+            { score: 2, label: 'Developing', desc: 'Names 2 practices with some explanation; limited specificity about extended-timeline work.' },
+            { score: 3, label: 'Proficient', desc: 'Names 3+ specific practices (note-taking system, staged drafting, revision strategies, peer feedback) with explanation of their value.' },
+            { score: 4, label: 'Mastery', desc: 'Demonstrates metacognitive awareness of writing process; names specific practices and explains how they interact to produce quality work over time; may reference real strategies (reverse outlining, annotation systems, timed revision).' }
+          ]
+        }
+      }
+    ]
+  }
+  ]
+},
+
+// ─────────────────────────────────────────
+// SECTION 4: LANGUAGE
+// ─────────────────────────────────────────
+{
+  sectionTitle: 'Language',
+  sectionNum: 'Section IV',
+  colorClass: 'sb-l',
+  domainColor: '#b8892a',
+  domain: 'Language',
+  standards: [
+  {
+    id: 'L.SS',
+    label: 'L.SS.11–12.1',
+    topic: 'Conventions',
+    desc: 'Command of English — conventions, hyphenation, spelling',
+    passage: null,
+    questions: [
+      {
+        id: 'L.SS.1',
+        type: 'mc',
+        text: 'Which sentence demonstrates <strong>correct hyphenation</strong> of a compound modifier?',
+        options: [
+          'She gave a well-reasoned argument about the policy.',
+          'She gave a well reasoned argument about the policy.',
+          'She gave a wellreasoned argument about the policy.',
+          'She gave an argument that was well-reasoned in nature about the policy.'
+        ],
+        answer: 0,
+        explanation: '"Well-reasoned" requires a hyphen when it precedes and modifies the noun ("argument"). When the modifier comes after the noun ("the argument was well reasoned"), no hyphen is needed. This is a standard compound-modifier convention in academic writing.'
+      },
+      {
+        id: 'L.SS.2',
+        type: 'mc',
+        text: 'Which sentence uses the word <em>effect</em> <strong>correctly</strong>?',
+        options: [
+          'The medication will effect her mood significantly.',
+          'The policy had an immediate effect on housing prices.',
+          'She tried to effect a change in behavior, but her mood was not effected.',
+          'His words did not effect her at all.'
+        ],
+        answer: 1,
+        explanation: '"Effect" as a noun means a result or outcome; "affect" as a verb means to influence. Sentence B is the only correct usage. Note that "effect" CAN function as a verb meaning "to bring about" (sentence C\'s first clause is technically acceptable but confusingly combined with the wrong "effected"), but the cleanest and most standard correct usage here is B.'
+      }
+    ]
+  },
+  {
+    id: 'L.KL',
+    label: 'L.KL.11–12.2',
+    topic: 'Knowledge of Language',
+    desc: 'Language function — syntax for effect, academic vocabulary',
+    passage: null,
+    questions: [
+      {
+        id: 'L.KL.1',
+        type: 'mc',
+        text: 'A student wants to vary sentence syntax to emphasize the word <em>silence</em> in the following sentence: <em>"The silence in the room was complete."</em> Which revision <strong>best</strong> uses syntax to create emphasis?',
+        options: [
+          '"The room was silent and complete."',
+          '"Complete was the silence in the room."',
+          '"Silence — absolute, total, pressing — filled the room."',
+          '"The room was completely silent."'
+        ],
+        answer: 2,
+        explanation: 'Option C uses em-dash interruption to isolate and develop the word "silence," placing the appositives in suspension before completing the sentence. This rhythmically enacts the quality it describes. Option B is an awkward inversion; A changes the meaning; D is a simple adverb substitution.'
+      },
+      {
+        id: 'L.KL.2',
+        type: 'mc',
+        text: 'Which word is the most precise <strong>academic/domain-specific</strong> replacement for "talks about" in this sentence: <em>"The author talks about the theme of isolation in multiple ways."</em>',
+        options: [
+          'discusses',
+          'interrogates',
+          'mentions',
+          'says something about'
+        ],
+        answer: 1,
+        explanation: '"Interrogates" signals that the author actively examines and questions the theme — not merely discusses it. In literary analysis, "interrogates" implies analytical depth appropriate to college-level discourse. "Discusses" is better than "talks about" but still general; "mentions" implies brevity; "says something about" is informal.'
+      }
+    ]
+  },
+  {
+    id: 'L.VL',
+    label: 'L.VL.11–12.3',
+    topic: 'Vocabulary',
+    desc: 'Determine meaning of unknown words — context & reference',
+    passage: {
+      title: 'Vocabulary in Context',
+      author: '',
+      text: `<p><span class="line-num">1</span> The senator's speech was a masterclass in <strong class="highlight">equivocation</strong> — she neither confirmed nor denied the allegations, answering every direct question with a phrase that could mean two things at once.</p>
+<p><span class="line-num">2</span> The philosopher argued that the concept of justice was not merely <strong class="highlight">contingent</strong> — that is, dependent on cultural agreement — but <strong class="highlight">transcendent</strong>, existing independently of any particular society's norms.</p>`
+    },
+    questions: [
+      {
+        id: 'L.VL.1',
+        type: 'mc',
+        text: 'Using context clues, what does <strong>equivocation</strong> most likely mean in sentence 1?',
+        options: [
+          'Telling a direct and honest answer.',
+          'The use of deliberately ambiguous language to mislead or avoid commitment.',
+          'Giving a speech that is too long and complicated.',
+          'Admitting to a mistake in a public forum.'
+        ],
+        answer: 1,
+        explanation: 'The context is explicit: the senator "neither confirmed nor denied" and answered with phrases that "could mean two things at once." These clues define equivocation as deliberate ambiguity. Students who know the prefix equi- (equal) can also reason that it implies balanced/double meaning.'
+      },
+      {
+        id: 'L.VL.2',
+        type: 'mc',
+        text: 'In sentence 2, the word <strong>contingent</strong> is contrasted with <strong>transcendent</strong>. Based on context, <strong>contingent</strong> most nearly means:',
+        options: [
+          'Absolute and universal, independent of circumstance.',
+          'Dependent on or conditioned by something else (in this case, cultural agreement).',
+          'Contradictory or internally inconsistent.',
+          'Related to the concept of contingency in military operations.'
+        ],
+        answer: 1,
+        explanation: 'The sentence itself defines contingent ("that is, dependent on cultural agreement") via an embedded appositive. This is a direct context clue. The contrast with "transcendent" (existing independently) further confirms that contingent means conditioned by external factors.'
+      }
+    ]
+  },
+  {
+    id: 'L.VI',
+    label: 'L.VI.11–12.4',
+    topic: 'Vocabulary',
+    desc: 'Figurative language, nuances, word impact on tone',
+    passage: {
+      title: 'Figurative Language in Context',
+      author: '',
+      text: `<p><span class="line-num">1</span> The deadline loomed over him like a storm on the horizon — present, inevitable, but still at a distance that made action feel optional.</p>
+<p><span class="line-num">2</span> Two words stared up at her from the page: "terminated" and "dismissed." Both meant the same thing. Neither meant the same thing.</p>
+<p><span class="line-num">3</span> The politician's smile was inexhaustible — like a renewable resource that kept regenerating no matter how many times it was deployed in service of a lie.</p>`
+    },
+    questions: [
+      {
+        id: 'L.VI.1',
+        type: 'mc',
+        text: 'Sentence 1 uses a simile: the deadline "loomed like a storm on the horizon." What is the <strong>most precise analysis</strong> of this figure of speech\'s effect?',
+        options: [
+          'It makes the deadline seem exciting and adventurous.',
+          'The storm simile captures both the deadline\'s certainty and the psychological dynamic of procrastination — the horizon suggests it is visible but not yet forcing action, explaining why people delay despite knowing consequences.',
+          'It is a cliché that weakens the sentence.',
+          'The simile compares the deadline to bad weather, meaning the character dislikes deadlines.'
+        ],
+        answer: 1,
+        explanation: '"Storm on the horizon" is not merely "bad thing approaching." The key is the horizon — it makes the threat visible and inevitable while also making it feel distant enough to ignore. This specific spatial quality is what makes the simile analytically rich: it maps precisely onto the psychology of procrastination.'
+      },
+      {
+        id: 'L.VI.2',
+        type: 'mc',
+        text: 'Sentence 2 uses <strong>paradox</strong>: "Both meant the same thing. Neither meant the same thing." What nuance in word connotation makes this paradox meaningful?',
+        options: [
+          'The two words are homophones, making them confusing.',
+          '"Terminated" carries mechanical, clinical connotations (like a machine being shut off) while "dismissed" implies an authority figure\'s judgment — both denote job loss, but they differ enormously in their connotations of agency, blame, and dignity.',
+          'The sentence is grammatically incorrect, which creates unintended meaning.',
+          'Both words mean exactly the same thing, so the paradox is false.'
+        ],
+        answer: 1,
+        explanation: 'This is a nuance question: denotation (both = loss of employment) vs. connotation (terminated = clinical/mechanical/impersonal; dismissed = authoritative judgment, implies fault). The paradox\'s power comes entirely from connotative difference. Analyzing connotation is precisely what L.VI.11–12.4 demands.'
+      }
+    ]
+  }
+  ]
+},
+
+// ─────────────────────────────────────────
+// SECTION 5: SPEAKING & LISTENING
+// ─────────────────────────────────────────
+{
+  sectionTitle: 'Speaking & Listening',
+  sectionNum: 'Section V',
+  colorClass: 'sb-s',
+  domainColor: '#8b3a2a',
+  domain: 'Speaking & Listening',
+  standards: [
+  {
+    id: 'SL.PE',
+    label: 'SL.PE.11–12.1',
+    topic: 'Collaboration',
+    desc: 'Collaborative discussions — civil, evidence-based',
+    passage: null,
+    questions: [
+      {
+        id: 'SL.PE.1',
+        type: 'mc',
+        text: 'During a Socratic seminar, a classmate makes a claim about a text that you believe is well-intentioned but unsupported by the text. Which response <strong>best demonstrates</strong> the SL.PE standard?',
+        options: [
+          '"That\'s wrong. You clearly didn\'t read carefully."',
+          '"I see where you\'re coming from — that reading makes sense if we focus on the first half. But looking at paragraph 6, where the author reverses that position, I think the text actually complicates that interpretation. Does that change your reading?"',
+          '"I agree with everything you said."',
+          '"That\'s an interesting point." (with no follow-up or engagement with the idea)'
+        ],
+        answer: 1,
+        explanation: 'Option B acknowledges the classmate\'s reasoning ("I see where you\'re coming from"), cites specific textual evidence to complicate the claim (paragraph 6), and ends with a question that invites continued dialogue. This hits all SL.PE markers: preparation, civil disagreement, evidence-based reasoning, and propelling the conversation forward.'
+      },
+      {
+        id: 'SL.PE.2',
+        type: 'mc',
+        text: 'A classmate says something with which you strongly agree. Which response <strong>best</strong> demonstrates college-level collaborative discussion skills?',
+        options: [
+          '"Yes, exactly. That\'s a great point."',
+          '"I\'d build on that — if we apply that principle to the third chapter, it actually explains why the narrator\'s tone shifts so dramatically. The pattern you identified holds, but it extends further than you suggested."',
+          '"I agree." (pause)',
+          '"I was going to say the same thing."'
+        ],
+        answer: 1,
+        explanation: 'Agreement that builds ("I\'d build on that") adds analytical value. Option B takes the classmate\'s insight, extends it with specific evidence, and advances the group\'s understanding. Merely agreeing or validating adds nothing to the conversation. SL.PE.11–12.1 requires building on others\' ideas, not just affirming them.'
+      }
+    ]
+  },
+  {
+    id: 'SL.II',
+    label: 'SL.II.11–12.2',
+    topic: 'Integration',
+    desc: 'Integrate info from diverse formats — evaluate credibility',
+    passage: {
+      title: 'Scenario: A Class Debate Preparation',
+      author: '',
+      text: `<p>You are preparing for a debate about whether standardized testing should be eliminated. You have gathered the following sources:</p>
+<p><strong>Source A:</strong> A 60-second TikTok video by a high school student showing their test anxiety experience — raw, personal, emotionally compelling footage.</p>
+<p><strong>Source B:</strong> A 2023 peer-reviewed study from the Journal of Educational Psychology tracking 50,000 students over 10 years, finding that standardized tests predict college completion rates at a statistically significant level when controlling for socioeconomic status.</p>
+<p><strong>Source C:</strong> An op-ed in a major newspaper by a college admissions officer arguing that test scores disadvantage first-generation students.</p>`
+    },
+    questions: [
+      {
+        id: 'SL.II.1',
+        type: 'mc',
+        text: 'You want to open your argument with a compelling human story, then provide rigorous evidence, then acknowledge a complicating factor. Which order of sources best integrates <strong>multiple formats</strong> for this structure?',
+        options: [
+          'B, C, A — most credible source first.',
+          'A, B, C — emotional narrative to establish stakes; longitudinal data for empirical support; expert admissions perspective to complicate the empirical finding.',
+          'C, B, A — expert opinion first, then data, then story.',
+          'Only B should be used because it is the most credible.'
+        ],
+        answer: 1,
+        explanation: 'This question assesses SL.II: integrating multiple sources strategically. A→B→C builds: emotional hook (A), empirical grounding (B), complication from expert domain knowledge (C). This is how skilled speakers integrate diverse formats — not simply citing the most credible source, but sequencing them for argumentative effect.'
+      },
+      {
+        id: 'SL.II.2',
+        type: 'mc',
+        text: 'Source B (the peer-reviewed study) and Source C (the op-ed) appear to conflict. What is the most intellectually rigorous way to handle this discrepancy?',
+        options: [
+          'Ignore Source C because op-eds are less credible than studies.',
+          'Acknowledge the apparent conflict and investigate whether they are actually measuring different things — the study looks at average outcomes; the admissions officer speaks to differential impact by first-generation status. They may both be right simultaneously.',
+          'Use whichever source supports your pre-existing position and ignore the other.',
+          'Declare that the research is inconclusive and therefore the debate cannot be resolved.'
+        ],
+        answer: 1,
+        explanation: 'SL.II.11–12.2 asks students to "note any discrepancies among the data." The intellectually honest approach is to examine whether the discrepancy is real or whether the sources answer different questions. Here: the study shows overall predictive validity; the op-ed identifies a sub-group disparity. Both can be simultaneously true — this is synthesis, not contradiction.'
+      }
+    ]
+  },
+  {
+    id: 'SL.ES',
+    label: 'SL.ES.11–12.3',
+    topic: 'Evaluation',
+    desc: 'Evaluate speaker\'s reasoning, evidence, and rhetoric',
+    passage: {
+      title: 'Speech Excerpt',
+      author: '',
+      text: `<p>A speaker at a school board meeting argues: <em>"We should ban all smartphones in schools immediately. Studies show that 9 out of 10 teachers report smartphones are distracting. Our test scores have also dropped 12% over the past five years — clearly, smartphones are to blame. Any teacher or parent who disagrees simply doesn't care about our children's future."</em></p>`
+    },
+    questions: [
+      {
+        id: 'SL.ES.1',
+        type: 'mc',
+        text: 'The speaker\'s claim that "clearly, smartphones are to blame" for dropping test scores contains which <strong>logical flaw</strong>?',
+        options: [
+          'The speaker uses ethos effectively by citing teacher experience.',
+          'Post hoc ergo propter hoc (false cause): the speaker assumes that because test scores dropped during the same period smartphones increased, smartphones caused the drop — without ruling out other causes.',
+          'The speaker\'s statistics about teacher reports are likely fabricated.',
+          'The speaker is correct: the correlation proves causation.'
+        ],
+        answer: 1,
+        explanation: 'This is a classic post hoc fallacy: Event A (smartphone adoption) preceded Event B (test score decline) therefore A caused B. But correlation is not causation — many other variables changed in the same period. An evaluative reader must recognize this as a logical flaw, not proof. SL.ES.11–12.3 explicitly asks students to assess "links among ideas."'
+      },
+      {
+        id: 'SL.ES.2',
+        type: 'mc',
+        text: 'The speaker concludes: <em>"Any teacher or parent who disagrees simply doesn\'t care about children\'s future."</em> This is an example of:',
+        options: [
+          'A strong rhetorical appeal to shared values.',
+          'An ad hominem / false dilemma: it attacks the character of dissenters (anyone who disagrees is indifferent to children) rather than engaging their reasoning, and presents a false choice (agree or don\'t care).',
+          'An effective use of pathos to build audience sympathy.',
+          'A logical syllogism connecting school policy to student outcomes.'
+        ],
+        answer: 1,
+        explanation: 'This is both ad hominem (attacks dissenters\' character rather than their argument) and a false dilemma (only two options: agree or be indifferent to children). Skilled evaluators identify this as rhetorical manipulation, not legitimate argument. SL.ES.11–12.3 requires evaluating "stance, premises, links among ideas" and "word choice."'
+      }
+    ]
+  },
+  {
+    id: 'SL.PI',
+    label: 'SL.PI.11–12.4',
+    topic: 'Presentation',
+    desc: 'Present findings clearly, concisely, logically',
+    passage: null,
+    questions: [
+      {
+        id: 'SL.PI.1',
+        type: 'mc',
+        text: 'A student is presenting research findings to the class. Which opening is <strong>most effective</strong> for a formal academic presentation?',
+        options: [
+          '"Hi everyone. So basically what I found is that, um, poverty affects education."',
+          '"My research addresses a central tension in education policy: if academic achievement strongly correlates with zip code, what does this mean for the premise that public schools provide equal opportunity? I\'ll argue that the data reveal three structural barriers that systematically undermine this premise."',
+          '"I\'m going to talk about poverty and education today. I hope you find it interesting."',
+          '"Education is really important. So is poverty. Today I will discuss both."'
+        ],
+        answer: 1,
+        explanation: 'Option B opens with a specific research question, signals the analytical argument to come, previews the structure ("three structural barriers"), and establishes academic register appropriate to a formal presentation. It immediately orients the audience and demonstrates preparedness — hallmarks of SL.PI.11–12.4.'
+      },
+      {
+        id: 'SL.PI.2',
+        type: 'short',
+        text: 'You have 2 minutes to present your findings from a research paper on climate change to a group of school board members (non-scientists). Write the <strong>opening 3–5 sentences</strong> of your presentation. It must: (1) establish the significance of your topic for this specific audience, (2) preview your main finding clearly, and (3) use language appropriate to a non-specialist audience without being condescending.',
+        rubric: {
+          description: 'Score your presentation opening:',
+          levels: [
+            { score: 1, label: 'Beginning', desc: 'Generic opening; does not address the specific audience or establish significance; unclear finding.' },
+            { score: 2, label: 'Developing', desc: 'Addresses the audience and mentions the finding; limited attention to register or audience-appropriate framing.' },
+            { score: 3, label: 'Proficient', desc: 'Establishes significance for this audience, clearly previews the finding, and uses appropriate accessible language.' },
+            { score: 4, label: 'Mastery', desc: 'Immediately establishes audience-specific stakes; previews finding with precision without jargon; demonstrates command of formal English and adaptive rhetoric; creates forward momentum.' }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    id: 'SL.UM',
+    label: 'SL.UM.11–12.5',
+    topic: 'Media Use',
+    desc: 'Strategic use of digital media in presentations',
+    passage: null,
+    questions: [
+      {
+        id: 'SL.UM.1',
+        type: 'mc',
+        text: 'A student is presenting data about income inequality over 50 years. Which use of digital media would <strong>most strategically enhance</strong> audience understanding?',
+        options: [
+          'Reading every data point from a table in their slide deck.',
+          'An animated line graph that reveals trends over time as the speaker narrates, allowing the audience to see the pattern build in real time while the speaker explains causation.',
+          'A slide with 400 words of text summarizing the data.',
+          'Playing background music while discussing the data.'
+        ],
+        answer: 1,
+        explanation: 'SL.UM.11–12.5 calls for "strategic use of digital media to enhance understanding of findings, reasoning, and evidence." An animated chart that builds as the speaker talks is strategic — it synchronizes the visual and verbal information, allowing the audience to process both simultaneously. Overcrowded text slides, unnarrated data, and irrelevant audio are not strategic uses of media.'
+      },
+      {
+        id: 'SL.UM.2',
+        type: 'mc',
+        text: 'A student includes a video clip in their presentation. The clip is 4 minutes long; the presentation is 6 minutes total. This is:',
+        options: [
+          'A strategic use of media because video is engaging.',
+          'Problematic: media should enhance and support the speaker\'s presentation, not replace it. A clip taking 67% of a 6-minute presentation leaves insufficient time for the speaker\'s own analysis, argument, and synthesis.',
+          'Acceptable as long as the video is relevant.',
+          'A good time management strategy because it means less speaking time.'
+        ],
+        answer: 1,
+        explanation: 'Media is strategic when it is proportional and purposeful — it should add to the speaker\'s argument, not substitute for it. A 4-minute clip in a 6-minute presentation means the speaker is presenting for only 2 minutes total. SL.UM requires making "strategic use" — key word: strategic — meaning the choice serves the presentation\'s goals, not the speaker\'s convenience.'
+      }
+    ]
+  },
+  {
+    id: 'SL.AS',
+    label: 'SL.AS.11–12.6',
+    topic: 'Formal English',
+    desc: 'Adapt speech — formal English in appropriate contexts',
+    passage: null,
+    questions: [
+      {
+        id: 'SL.AS.1',
+        type: 'mc',
+        text: 'A student is presenting to a panel of college admissions officers. Which opening remark <strong>best</strong> demonstrates command of formal English?',
+        options: [
+          '"Hey, so I\'m gonna talk about my project on, like, environmental stuff."',
+          '"Good afternoon. I am presenting my research on the environmental policy implications of municipal composting programs, specifically their measurable impact on landfill methane emissions."',
+          '"My project is about composting and how it helps the environment in some ways."',
+          '"So basically composting is really good for the environment and I did research on it."'
+        ],
+        answer: 1,
+        explanation: 'Option B demonstrates: formal greeting ("Good afternoon"), precise subject identification, domain-specific vocabulary (municipal composting, landfill methane emissions), and a professional register appropriate to the audience. SL.AS.11–12.6 requires "adapting speech to a variety of contexts" and "commanding formal English when appropriate" — an admissions panel is precisely such a context.'
+      },
+      {
+        id: 'SL.AS.2',
+        type: 'mc',
+        text: 'After the formal presentation, the admissions officer asks the student to "just tell me, in plain terms, what you found." The student should:',
+        options: [
+          'Continue using the same formal academic register used in the presentation.',
+          'Adapt their language to conversational but still substantive English — explaining the core finding clearly without technical jargon, while maintaining content accuracy. This demonstrates code-switching as a communication skill.',
+          'Refuse to simplify because doing so would seem unprepared.',
+          'Start the presentation over from the beginning.'
+        ],
+        answer: 1,
+        explanation: 'SL.AS.11–12.6 is about adapting speech to context — not just using formal English, but knowing when and how to shift register. The admissions officer\'s request signals a context shift from formal presentation to conversation. A skilled communicator responds by adjusting language while maintaining substance. This is precisely what SL.AS measures: contextual adaptability.'
+      }
+    ]
+  }
+  ]
+}
+
+]; // end EXAM_DATA
+
+// ══════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════
+let studentInfo = {};
+let answers = {};       // questionId → selected value (MC: index, short: text)
+let graded = false;
+
+// Build flat question list
+const allQuestions = [];
+EXAM_DATA.forEach(section => {
+  section.standards.forEach(std => {
+    std.questions.forEach(q => {
+      allQuestions.push({ ...q, standardId: std.id, standardLabel: std.label, domain: section.domain });
+    });
+  });
+});
+
+function totalQuestions() { return allQuestions.length; }
+function answeredCount() {
+  return allQuestions.filter(q => {
+    if (q.type === 'mc') return answers[q.id] !== undefined;
+    if (q.type === 'short') return answers[q.id] && answers[q.id].length > 10;
+    return false;
+  }).length;
+}
+
+// ══════════════════════════════════════════
+// START EXAM
+// ══════════════════════════════════════════
+function startExam() {
+  const nameVal = document.getElementById('cv-name').value.trim();
+  if (!nameVal) {
+    document.getElementById('cv-err').style.display = 'block';
+    return;
+  }
+  const parts = nameVal.split(',');
+  studentInfo = {
+    name: nameVal,
+    lastName: parts[0]?.trim() || nameVal,
+    firstName: parts[1]?.trim() || '',
+    period: document.getElementById('cv-period').value.trim(),
+    teacher: document.getElementById('cv-teacher').value.trim(),
+    date: document.getElementById('cv-date').value || new Date().toISOString().split('T')[0],
+  };
+  document.getElementById('cover-page').style.display = 'none';
+  document.getElementById('exam-page').style.display = 'block';
+  buildExam();
+}
+
+// ══════════════════════════════════════════
+// BUILD EXAM HTML
+// ══════════════════════════════════════════
+function buildExam() {
+  const body = document.getElementById('exam-body');
+  body.innerHTML = '';
+  const dots = document.getElementById('nav-dots');
+  dots.innerHTML = '';
+
+  EXAM_DATA.forEach((section, si) => {
+    // Nav dot
+    const dot = document.createElement('div');
+    dot.className = 'nav-dot' + (si === 0 ? ' active' : '');
+    dot.id = 'dot-' + si;
+    dot.title = section.sectionTitle;
+    dot.onclick = () => document.getElementById('section-anchor-' + si)?.scrollIntoView({ behavior:'smooth' });
+    dots.appendChild(dot);
+
+    // Section header
+    const secDiv = document.createElement('div');
+    secDiv.id = 'section-anchor-' + si;
+    secDiv.innerHTML = `
+      <div class="section-header">
+        <span class="section-num">${section.sectionNum}</span>
+        <span class="section-title">${section.sectionTitle}</span>
+      </div>
+      <div class="section-instr">Answer all questions in this section. Multiple-choice questions are graded automatically. For written response questions, compose your best answer — your teacher will review and score those separately.</div>`;
+    body.appendChild(secDiv);
+
+    section.standards.forEach(std => {
+      // Standard label
+      const stdLabel = document.createElement('div');
+      stdLabel.style.cssText = 'margin: 28px 0 12px; display:flex; align-items:baseline; gap:12px;';
+      stdLabel.innerHTML = `
+        <span style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:${section.domainColor}">${std.label}</span>
+        <span style="font-size:0.82rem;color:var(--muted);font-style:italic">${std.desc}</span>`;
+      body.appendChild(stdLabel);
+
+      // Passage
+      if (std.passage) {
+        const passDiv = document.createElement('div');
+        passDiv.className = 'passage-box';
+        passDiv.style.borderLeftColor = section.domainColor;
+        passDiv.innerHTML = `
+          <div class="passage-label">Reading Passage</div>
+          <div class="passage-title">${std.passage.title}</div>
+          ${std.passage.author ? `<div class="passage-meta">${std.passage.author}</div>` : ''}
+          <div class="passage-text">${std.passage.text}</div>`;
+        body.appendChild(passDiv);
+      } else if (std.passageRef) {
+        const refDiv = document.createElement('div');
+        refDiv.style.cssText = 'font-size:0.85rem;color:var(--muted);font-style:italic;padding:8px 14px;background:var(--cream);border-radius:6px;margin-bottom:14px;border-left:3px solid var(--border);';
+        refDiv.textContent = std.passageRef;
+        body.appendChild(refDiv);
+      }
+
+      // Questions
+      std.questions.forEach((q, qi) => {
+        const qDiv = document.createElement('div');
+        qDiv.className = 'question-block';
+        qDiv.id = 'qblock-' + q.id;
+        qDiv.style.animationDelay = (qi * 0.05) + 's';
+
+        const qNum = allQuestions.findIndex(x => x.id === q.id) + 1;
+        let inner = `<div class="q-number">Question ${qNum} &nbsp;·&nbsp; ${std.label}</div>
+          <div class="q-text">${q.text}</div>`;
+
+        if (q.type === 'mc') {
+          inner += '<div class="mc-options">' +
+            q.options.map((opt, oi) =>
+              `<div class="mc-option" id="opt-${q.id}-${oi}" onclick="selectMC('${q.id}',${oi})">
+                <span class="opt-letter">${String.fromCharCode(65+oi)}</span>
+                <span>${opt}</span>
+              </div>`
+            ).join('') + '</div>';
+        } else {
+          inner += `<div class="sa-hint">Write your response below. Your teacher will review and score this question.</div>
+            <textarea class="sa-textarea" id="sa-${q.id}" placeholder="Write your response here…" oninput="saInput('${q.id}',this.value)" rows="5"></textarea>
+            <div class="teacher-pending" id="pending-${q.id}" style="display:none">
+              <div class="teacher-pending-icon">⏳</div>
+              <div><strong>Awaiting Teacher Review</strong>This written response will be scored by your teacher in the dashboard. Your multiple-choice results are available immediately below.</div>
+            </div>`;
+        }
+
+        inner += `<div class="feedback-box" id="fb-${q.id}"></div>`;
+        qDiv.innerHTML = inner;
+        body.appendChild(qDiv);
+      });
+    });
+  });
+
+  updateProgress();
+  // Scroll spy for nav dots
+  window.addEventListener('scroll', updateScrollDots, { passive: true });
+}
+
+function updateScrollDots() {
+  const scrollY = window.scrollY + 120;
+  EXAM_DATA.forEach((_, i) => {
+    const el = document.getElementById('section-anchor-' + i);
+    if (!el) return;
+    const next = document.getElementById('section-anchor-' + (i+1));
+    const top = el.offsetTop;
+    const bot = next ? next.offsetTop : document.body.scrollHeight;
+    const dot = document.getElementById('dot-' + i);
+    if (dot) {
+      dot.classList.toggle('active', scrollY >= top && scrollY < bot);
+    }
+  });
+}
+
+// ══════════════════════════════════════════
+// ANSWER HANDLERS
+// ══════════════════════════════════════════
+function selectMC(qId, optIdx) {
+  if (graded) return;
+  answers[qId] = optIdx;
+  const q = allQuestions.find(x => x.id === qId);
+  document.querySelectorAll(`[id^="opt-${qId}-"]`).forEach((el, i) => {
+    el.classList.toggle('selected', i === optIdx);
+  });
+  document.getElementById('qblock-' + qId).classList.add('answered');
+  updateProgress();
+}
+
+function saInput(qId, val) {
+  answers[qId] = val;
+  const pendingEl = document.getElementById('pending-' + qId);
+  if (val.length > 20) {
+    if (pendingEl) pendingEl.style.display = 'flex';
+    document.getElementById('qblock-' + qId).classList.add('answered');
+  } else {
+    if (pendingEl) pendingEl.style.display = 'none';
+  }
+  updateProgress();
+}
+
+function updateProgress() {
+  const total = totalQuestions();
+  const done = answeredCount();
+  const pct = Math.round((done / total) * 100);
+  document.getElementById('prog-text').textContent = `${done} / ${total} answered`;
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('footer-answered').textContent = done;
+}
+
+// ══════════════════════════════════════════
+// GRADE & SUBMIT
+// ══════════════════════════════════════════
+function submitExam() {
+  const done = answeredCount();
+  const total = totalQuestions();
+  if (done < total * 0.5) {
+    if (!confirm(`You've answered ${done} of ${total} questions. Submit anyway?`)) return;
+  }
+  gradeExam();
+}
+
+function gradeExam() {
+  graded = true;
+
+  // Grade each question — MC auto-graded, short answer pending teacher
+  const results = {};
+  allQuestions.forEach(q => {
+    if (q.type === 'mc') {
+      const correct = answers[q.id] === q.answer;
+      results[q.id] = {
+        type: 'mc',
+        correct,
+        selected: answers[q.id],
+        answer: q.answer,
+        points: correct ? 1 : 0,
+        maxPoints: 1,
+        standardId: q.standardId,
+        domain: q.domain
+      };
+    } else {
+      // Short answer: save response text, mark pending teacher grading
+      results[q.id] = {
+        type: 'short',
+        responseText: answers[q.id] || '',
+        rubricScore: null,   // null = not yet teacher-graded
+        points: 0,
+        maxPoints: 4,
+        pending: true,
+        standardId: q.standardId,
+        domain: q.domain
+      };
+    }
+  });
+
+  // Compute mastery per standard — short-answer standards marked 'pending'
+  const standardMastery = {};
+  EXAM_DATA.forEach(section => {
+    section.standards.forEach(std => {
+      const stdQs = std.questions.map(q => results[q.id]).filter(Boolean);
+      if (!stdQs.length) { standardMastery[std.id] = 0; return; }
+
+      // If all questions in this standard are MC, compute mastery now
+      // If any are short-answer (pending), mastery is 'pending'
+      const hasPending = stdQs.some(r => r.type === 'short' && r.pending);
+      const mcQs = stdQs.filter(r => r.type === 'mc');
+      const mcPts = mcQs.reduce((a,r) => a + r.points, 0);
+      const mcMax = mcQs.reduce((a,r) => a + r.maxPoints, 0);
+
+      if (hasPending) {
+        // Store partial MC score; full mastery pending teacher
+        standardMastery[std.id] = 'pending';
+      } else {
+        const pct = mcMax > 0 ? mcPts / mcMax : 0;
+        if (pct >= 0.90) standardMastery[std.id] = 5;
+        else if (pct >= 0.75) standardMastery[std.id] = 4;
+        else if (pct >= 0.60) standardMastery[std.id] = 3;
+        else if (pct >= 0.40) standardMastery[std.id] = 2;
+        else standardMastery[std.id] = 1;
+      }
+    });
+  });
+
+  // Domain averages (only fully-graded standards count for now)
+  const domainScores = {};
+  EXAM_DATA.forEach(section => {
+    const dom = section.domain;
+    if (!domainScores[dom]) domainScores[dom] = [];
+    section.standards.forEach(std => {
+      const m = standardMastery[std.id];
+      if (m && m !== 'pending') domainScores[dom].push(m);
+    });
+  });
+  const domainAvgs = {};
+  Object.entries(domainScores).forEach(([d,vals]) => {
+    domainAvgs[d] = vals.length ? (vals.reduce((a,b)=>a+b,0)/vals.length) : 0;
+  });
+
+  const allMastery = Object.values(standardMastery).filter(v => v && v !== 'pending');
+  const overallMastery = allMastery.length ? (allMastery.reduce((a,b)=>a+b,0)/allMastery.length) : 0;
+
+  // Show inline feedback on MC; show locked state on short answers
+  showInlineFeedback(results);
+
+  // Save to localStorage
+  saveToStorage(standardMastery, domainAvgs, overallMastery, results);
+
+  // Show results page
+  showResultsPage(standardMastery, domainAvgs, overallMastery, results);
+}
+
+function showInlineFeedback(results) {
+  allQuestions.forEach(q => {
+    const r = results[q.id];
+    if (!r) return;
+    const fb = document.getElementById('fb-' + q.id);
+    const block = document.getElementById('qblock-' + q.id);
+
+    if (r.type === 'mc') {
+      document.querySelectorAll(`[id^="opt-${q.id}-"]`).forEach((el, i) => {
+        el.onclick = null;
+        if (i === r.answer) el.classList.add('was-correct');
+        if (i === r.selected && i !== r.answer) el.classList.add('wrong-answer');
+        if (i === r.selected && i === r.answer) el.classList.add('correct-answer');
+      });
+      block.classList.remove('answered');
+      block.classList.add(r.correct ? 'graded-correct' : 'graded-wrong');
+      const exp = allQuestions.find(x => x.id === q.id)?.explanation || '';
+      fb.className = 'feedback-box show ' + (r.correct ? 'correct' : 'wrong');
+      fb.innerHTML = (r.correct ? '✓ Correct' : '✗ Incorrect') +
+        (exp ? `<div class="feedback-explanation">${exp}</div>` : '');
+    } else {
+      // Short answer — lock textarea, show pending notice
+      const ta = document.getElementById('sa-' + q.id);
+      if (ta) ta.readOnly = true;
+      const pendingEl = document.getElementById('pending-' + q.id);
+      if (pendingEl) pendingEl.style.display = 'flex';
+      block.classList.remove('answered');
+      block.classList.add('graded-partial');
+      fb.className = 'feedback-box show partial';
+      fb.innerHTML = '⏳ <strong>Awaiting teacher review</strong> — your response has been saved and will be scored by your teacher.';
+    }
+  });
+}
+
+// ══════════════════════════════════════════
+// RESULTS PAGE
+// ══════════════════════════════════════════
+const masteryLabels = ['', 'Not Yet Meeting', 'Approaching', 'Meeting', 'Exceeding', 'Mastery'];
+const masteryColors = ['', '#8b3a2a', '#b06020', '#b8892a', '#5a9050', '#3d5c36'];
+const masteryBg     = ['', '#fde8e8', '#fef4e0', '#fef8ec', '#e8f4e0', '#dff5da'];
+
+function showResultsPage(standardMastery, domainAvgs, overallMastery, results) {
+  // Scroll to top
+  window.scrollTo(0, 0);
+  document.getElementById('exam-page').style.display = 'none';
+  document.getElementById('results-page').style.display = 'block';
+
+  const rounded = Math.round(overallMastery * 10) / 10;
+  const masteryIdx = Math.round(overallMastery);
+  const mLabel = masteryIdx >= 1 ? masteryLabels[masteryIdx] : 'N/A';
+  const mColor = masteryIdx >= 1 ? masteryColors[masteryIdx] : '#888';
+  const pendingCount = Object.values(standardMastery).filter(v => v === 'pending').length;
+
+  // Hero
+  document.getElementById('results-hero').innerHTML = `
+    <div class="results-hero-sub">Examination Complete · ${studentInfo.name}${studentInfo.period ? ' · ' + studentInfo.period : ''}</div>
+    <h1 style="font-family:'Playfair Display',serif">Results Report</h1>
+    <div class="results-hero-score">${rounded > 0 ? rounded : '—'}</div>
+    <div class="results-hero-label">MC Mastery Score (out of 5.0) · Written responses pending teacher review</div>
+    ${masteryIdx >= 1 ? `<div><span class="results-mastery-label" style="background:${mColor};color:white">${mLabel}</span></div>` : ''}
+    ${pendingCount > 0 ? `<div style="margin-top:16px;background:rgba(184,137,42,0.15);border:1px solid rgba(184,137,42,0.4);border-radius:8px;padding:12px 20px;font-size:0.88rem;color:rgba(248,244,237,0.85);max-width:520px;margin-left:auto;margin-right:auto">
+      ⏳ <strong>${pendingCount} standard${pendingCount>1?'s':''}</strong> include written responses that your teacher will score. Your full report will update once grading is complete.
+    </div>` : ''}`;
+
+  // Body
+  let html = '';
+
+  // MC Score summary
+  const mcQs = allQuestions.filter(q => q.type === 'mc');
+  const mcCorrect = mcQs.filter(q => results[q.id]?.correct).length;
+  const saQs = allQuestions.filter(q => q.type === 'short');
+  const saSubmitted = saQs.filter(q => answers[q.id] && answers[q.id].trim().length > 10).length;
+  const mcMeetingPlus = Object.values(standardMastery).filter(v => typeof v === 'number' && v >= 3).length;
+
+  html += `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:28px">
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:18px;text-align:center">
+      <div style="font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;color:var(--sage)">${mcCorrect}/${mcQs.length}</div>
+      <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-top:4px">Multiple Choice Correct</div>
+    </div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:18px;text-align:center">
+      <div style="font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;color:var(--gold)">${saSubmitted}/${saQs.length}</div>
+      <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-top:4px">Written Responses Submitted</div>
+    </div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:18px;text-align:center">
+      <div style="font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;color:var(--slate)">${mcMeetingPlus}/27</div>
+      <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-top:4px">MC Standards at Meeting+</div>
+    </div>
+  </div>`;
+
+  // Domain cards
+  html += '<div style="margin-bottom:8px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Results by Domain & Standard</div>';
+
+  EXAM_DATA.forEach(section => {
+    const domAvg = domainAvgs[section.domain] || 0;
+    const rounded = domAvg ? (Math.round(domAvg * 10)/10).toFixed(1) : '–';
+    const pct = domAvg ? (domAvg/5*100) : 0;
+    const color = section.domainColor;
+
+    html += `<div class="results-domain-card">
+      <div class="rdc-header" onclick="toggleDomainCard(this)">
+        <div class="rdc-color-bar" style="background:${color}"></div>
+        <div class="rdc-name">${section.sectionTitle}</div>
+        <div class="rdc-bar-wrap"><div class="rdc-bar-fill" style="width:${pct}%;background:${color}"></div></div>
+        <div class="rdc-score-badge" style="color:${color}">${rounded}</div>
+        <span style="color:var(--muted);font-size:12px;margin-left:8px">▼</span>
+      </div>
+      <div class="rdc-body open">`;
+
+    section.standards.forEach(std => {
+      const m = standardMastery[std.id];
+      const isPending = m === 'pending';
+      const mStr = isPending ? '⏳' : (m ? m.toString() : '–');
+      const mLabel = isPending ? 'Pending Teacher Review' : (m ? masteryLabels[m] : 'Not Assessed');
+      const mColor2 = isPending ? '#8a7040' : (m ? masteryColors[m] : '#999');
+      const mBg = isPending ? '#fdf8ec' : (m ? '' : '');
+      html += `<div class="std-result-row">
+        <div class="srr-code">${std.label}<br><span style="font-weight:400;color:var(--muted);font-size:11px">${std.topic}</span></div>
+        <div class="srr-desc">${std.desc}</div>
+        <div><span class="mastery-pill" style="background:${isPending ? '#c9a94a' : mColor2};color:white">${mStr} · ${mLabel}</span></div>
+      </div>`;
+    });
+
+    html += `</div></div>`;
+  });
+
+  // Strengths & growth — only MC-graded standards
+  const allStdResults = [];
+  EXAM_DATA.forEach(sec => sec.standards.forEach(std => {
+    const m = standardMastery[std.id];
+    if (typeof m === 'number' && m > 0) {
+      allStdResults.push({ ...std, mastery: m, domain: sec.domain });
+    }
+  }));
+  const rated = allStdResults.sort((a,b) => b.mastery - a.mastery);
+  if (rated.length >= 3) {
+    html += `<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px">
+      <div style="background:var(--cream);border:1px solid var(--border);border-radius:8px;padding:18px">
+        <div style="font-size:12px;font-weight:700;color:var(--sage);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px">💪 Strengths</div>`;
+    rated.slice(0,3).forEach(s => {
+      html += `<div style="display:flex;gap:8px;align-items:center;margin-bottom:7px;font-size:13px">
+        <span style="background:${masteryColors[s.mastery]};color:white;padding:2px 8px;border-radius:4px;font-weight:700;font-size:11px">${s.mastery}</span>
+        <span><strong>${s.label}</strong> — ${s.topic}</span>
+      </div>`;
+    });
+    html += `</div><div style="background:var(--cream);border:1px solid var(--border);border-radius:8px;padding:18px">
+      <div style="font-size:12px;font-weight:700;color:var(--rust);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px">📈 Focus Areas</div>`;
+    [...rated].reverse().slice(0,3).forEach(s => {
+      html += `<div style="display:flex;gap:8px;align-items:center;margin-bottom:7px;font-size:13px">
+        <span style="background:${masteryColors[s.mastery]};color:white;padding:2px 8px;border-radius:4px;font-weight:700;font-size:11px">${s.mastery}</span>
+        <span><strong>${s.label}</strong> — ${s.topic}</span>
+      </div>`;
+    });
+    html += `</div></div>`;
+  }
+
+  html += `<div class="results-actions">
+    <button class="btn btn-gold" onclick="window.print()">🖨️ Print Report</button>
+    <button class="btn btn-ink" onclick="reviewExam()">← Review My Answers</button>
+    <button class="btn btn-ink" onclick="resetExam()">Start Over</button>
+  </div>`;
+
+  document.getElementById('results-body').innerHTML = html;
+}
+
+function toggleDomainCard(header) {
+  const body = header.nextElementSibling;
+  body.classList.toggle('open');
+}
+
+function reviewExam() {
+  document.getElementById('results-page').style.display = 'none';
+  document.getElementById('exam-page').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+
+// ══════════════════════════════════════════
+// SAVE TO LOCALSTORAGE → dashboard
+// ══════════════════════════════════════════
+function saveToStorage(standardMastery, domainAvgs, overallMastery, results) {
+  // Build scores map: numeric for fully-graded, 'pending' for short-answer standards
+  const scores = {};
+  Object.entries(standardMastery).forEach(([id, m]) => {
+    scores[id] = m; // may be a number 1-5 or the string 'pending'
+  });
+
+  // Build short answer responses for teacher grading
+  const shortAnswerResponses = {};
+  allQuestions.filter(q => q.type === 'short').forEach(q => {
+    shortAnswerResponses[q.id] = {
+      questionId: q.id,
+      standardId: q.standardId,
+      standardLabel: q.standardLabel || '',
+      domain: q.domain,
+      questionText: q.text,
+      rubricLevels: q.rubric?.levels || [],
+      responseText: answers[q.id] || '',
+      teacherScore: null,   // filled in by teacher on dashboard
+      gradedAt: null,
+    };
+  });
+
+  const entry = {
+    id: Date.now(),
+    submittedAt: new Date().toISOString(),
+    lastName: studentInfo.lastName,
+    firstName: studentInfo.firstName,
+    period: studentInfo.period,
+    teacher: studentInfo.teacher,
+    date: studentInfo.date,
+    scores,
+    reflections: {},
+    source: 'exam',
+    shortAnswerResponses,
+    examDetail: {
+      overallMastery,
+      domainAvgs,
+      mcCorrect: allQuestions.filter(q => q.type==='mc' && results[q.id]?.correct).length,
+      mcTotal: allQuestions.filter(q => q.type==='mc').length,
+      shortAnswerCount: allQuestions.filter(q => q.type==='short').length,
+      gradingComplete: false,
+    }
+  };
+
+  try {
+    const existing = JSON.parse(localStorage.getItem('njsla_assessments') || '[]');
+    existing.push(entry);
+    localStorage.setItem('njsla_assessments', JSON.stringify(existing));
+  } catch(e) {
+    console.warn('Storage save failed:', e);
+  }
+}
+
+// ══════════════════════════════════════════
+// RESET
+// ══════════════════════════════════════════
+function resetExam() {
+  Object.keys(answers).forEach(k => delete answers[k]);
+  graded = false;
+  document.getElementById('results-page').style.display = 'none';
+  document.getElementById('exam-page').style.display = 'none';
+  document.getElementById('cover-page').style.display = 'flex';
+  document.getElementById('cv-name').value = '';
+}
+
+// ══════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════
+document.getElementById('cv-date').value = new Date().toISOString().split('T')[0];
+</script>
+</body>
+</html>
