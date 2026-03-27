@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade 11 ELA — Student Skill Assessment</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #181c27;
+    --surface2: #1f2436;
+    --border: #2a3050;
+    --accent: #e8b84b;
+    --accent2: #5b8dee;
+    --text: #e8eaf0;
+    --muted: #7a819a;
+    --sage: #5aab6e;
+    --red: #e05c5c;
+    --orange: #e07a3a;
+    --radius: 10px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 80px;
+  }
+
+  /* ── HEADER ── */
+  .page-header {
+    background: linear-gradient(135deg, #0d1420 0%, #111827 60%, #0f1520 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .page-header-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 18px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .page-header h1 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 1.15rem;
+    color: var(--text);
+    font-weight: 700;
+  }
+  .page-header .subtitle {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .progress-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    padding: 6px 14px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .progress-pill-num {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .mini-track {
+    width: 80px; height: 5px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .mini-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--sage));
+    border-radius: 3px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  /* ── MAIN ── */
+  .main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 32px 28px;
+  }
+
+  /* ── STUDENT INFO ── */
+  .student-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .student-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+  .student-card-title {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 1rem;
+    margin-bottom: 16px;
+    color: var(--accent);
+  }
+  .student-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .field label {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .field input, .field select {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 9px 12px;
+    color: var(--text);
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .field input:focus, .field select:focus {
+    border-color: var(--accent);
+  }
+  .field input::placeholder { color: var(--muted); }
+
+  /* ── INSTRUCTIONS ── */
+  .instructions {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent2);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 28px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .instructions strong { color: var(--text); }
+
+  /* ── SCALE KEY ── */
+  .scale-key {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+  .scale-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .scale-dot {
+    width: 20px; height: 20px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  /* ── DOMAIN SECTION ── */
+  .domain-block {
+    margin-bottom: 36px;
+  }
+  .domain-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .domain-pip {
+    width: 4px;
+    height: 28px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .domain-name {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+  .domain-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* ── QUESTION CARD ── */
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .q-card.answered { border-color: #2a4030; }
+
+  .q-top {
+    padding: 16px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .q-code {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    white-space: nowrap;
+  }
+  .code-r { background: rgba(91,141,238,0.15); color: #5b8dee; }
+  .code-w { background: rgba(90,171,110,0.15); color: #5aab6e; }
+  .code-l { background: rgba(232,184,75,0.15); color: var(--accent); }
+  .code-s { background: rgba(224,92,92,0.15); color: var(--red); }
+
+  .q-body {
+    flex: 1;
+  }
+  .q-prompt {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+  .q-prompt strong { color: var(--accent); font-weight: 600; }
+
+  /* ── SELF-RATING BUTTONS ── */
+  .rating-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .rating-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    cursor: pointer;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    transition: all 0.15s;
+  }
+  .rating-btn:hover { border-color: var(--accent); color: var(--text); }
+  .rating-btn .rnum {
+    width: 20px; height: 20px;
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px;
+    font-weight: 800;
+    background: var(--border);
+    color: white;
+    transition: background 0.15s;
+  }
+
+  .rating-btn.sel-1 { border-color: var(--red); background: rgba(224,92,92,0.1); color: var(--red); }
+  .rating-btn.sel-1 .rnum { background: var(--red); }
+  .rating-btn.sel-2 { border-color: var(--orange); background: rgba(224,122,58,0.1); color: var(--orange); }
+  .rating-btn.sel-2 .rnum { background: var(--orange); }
+  .rating-btn.sel-3 { border-color: var(--accent); background: rgba(232,184,75,0.1); color: var(--accent); }
+  .rating-btn.sel-3 .rnum { background: var(--accent); }
+  .rating-btn.sel-4 { border-color: #5aab6e; background: rgba(90,171,110,0.1); color: #5aab6e; }
+  .rating-btn.sel-4 .rnum { background: #5aab6e; }
+  .rating-btn.sel-5 { border-color: #3a8e52; background: rgba(58,142,82,0.1); color: #3a8e52; }
+  .rating-btn.sel-5 .rnum { background: #3a8e52; }
+
+  /* reflection prompt */
+  .q-reflect {
+    border-top: 1px solid var(--border);
+    padding: 10px 18px;
+    background: rgba(255,255,255,0.015);
+    display: none;
+  }
+  .q-reflect.show { display: block; }
+  .reflect-label {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .q-reflect textarea {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 10px;
+    color: var(--text);
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 12px;
+    resize: vertical;
+    min-height: 50px;
+    outline: none;
+  }
+  .q-reflect textarea:focus { border-color: var(--accent); }
+
+  /* ── SUBMIT BAR ── */
+  .submit-bar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: rgba(15,17,23,0.97);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid var(--border);
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    z-index: 200;
+  }
+  .submit-bar-inner {
+    max-width: 860px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .submit-info {
+    flex: 1;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .submit-info strong { color: var(--text); }
+  .btn {
+    padding: 10px 24px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .btn-accent { background: var(--accent); color: #111; }
+  .btn-accent:hover { background: #f0c55a; }
+  .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--muted); }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* ── SUCCESS MODAL ── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(4px);
+    z-index: 500;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-overlay.show { display: flex; }
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px;
+    max-width: 420px;
+    width: 90%;
+    text-align: center;
+    animation: slideUp 0.3s ease;
+  }
+  @keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .modal-icon { font-size: 3rem; margin-bottom: 16px; }
+  .modal h2 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+    color: var(--text);
+  }
+  .modal p { font-size: 14px; color: var(--muted); line-height: 1.6; margin-bottom: 20px; }
+  .modal-actions { display: flex; gap: 10px; justify-content: center; }
+
+  /* ── VALIDATION ── */
+  .val-msg {
+    font-size: 11px;
+    color: var(--red);
+    margin-top: 8px;
+    display: none;
+  }
+  .val-msg.show { display: block; }
+
+  @media (max-width: 640px) {
+    .student-fields { grid-template-columns: 1fr 1fr; }
+    .main { padding: 20px 16px; }
+    .rating-btn span.rlabel { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="page-header-inner">
+    <div>
+      <h1>Grade 11 ELA — Self-Assessment</h1>
+      <div class="subtitle">2023 NJSLS-ELA · Grades 11–12 Standards</div>
+    </div>
+    <div class="progress-pill">
+      <span class="progress-pill-num" id="prog-num">0/27</span>
+      <div class="mini-track"><div class="mini-fill" id="mini-fill"></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- STUDENT INFO -->
+  <div class="student-card">
+    <div class="student-card-title">Student Information</div>
+    <div class="student-fields">
+      <div class="field">
+        <label>Last Name *</label>
+        <input type="text" id="lastName" placeholder="Smith" required>
+      </div>
+      <div class="field">
+        <label>First Name *</label>
+        <input type="text" id="firstName" placeholder="Alex" required>
+      </div>
+      <div class="field">
+        <label>Period</label>
+        <input type="text" id="period" placeholder="Period 3">
+      </div>
+      <div class="field">
+        <label>Teacher</label>
+        <input type="text" id="teacher" placeholder="Ms. Johnson">
+      </div>
+      <div class="field">
+        <label>Date</label>
+        <input type="date" id="dateField">
+      </div>
+    </div>
+    <div class="val-msg" id="name-val">⚠ Please enter your first and last name before submitting.</div>
+  </div>
+
+  <!-- INSTRUCTIONS -->
+  <div class="instructions">
+    <strong>How to complete this assessment:</strong> For each standard below, rate your current skill level honestly using the 1–5 scale. This is not a test — it helps your teacher understand where you are and how to support you. After rating yourself, you can leave a brief reflection about your experience with that skill. When finished, click <strong>Submit Assessment</strong> at the bottom.
+  </div>
+
+  <!-- SCALE KEY -->
+  <div class="scale-key">
+    <div class="scale-item"><div class="scale-dot" style="background:var(--red)">1</div> Not Yet Meeting — I'm not sure how to do this yet</div>
+    <div class="scale-item"><div class="scale-dot" style="background:var(--orange)">2</div> Approaching — I'm starting to understand this</div>
+    <div class="scale-item"><div class="scale-dot" style="background:var(--accent)">3</div> Meeting — I can do this with some support</div>
+    <div class="scale-item"><div class="scale-dot" style="background:#5aab6e">4</div> Exceeding — I do this well and independently</div>
+    <div class="scale-item"><div class="scale-dot" style="background:#3a8e52">5</div> Mastery — I could teach this to someone else</div>
+  </div>
+
+  <!-- QUESTIONS will be injected here -->
+  <div id="questions-container"></div>
+
+</div>
+
+<!-- SUBMIT BAR -->
+<div class="submit-bar">
+  <div class="submit-bar-inner">
+    <div class="submit-info"><strong id="answered-count">0</strong> of 27 standards rated</div>
+    <button class="btn btn-outline" onclick="clearForm()">Clear</button>
+    <button class="btn btn-accent" onclick="submitAssessment()">Submit Assessment →</button>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-icon">✅</div>
+    <h2>Assessment Submitted!</h2>
+    <p id="modal-msg">Your responses have been saved to the teacher dashboard. You can close this tab or start a new assessment.</p>
+    <div class="modal-actions">
+      <button class="btn btn-accent" onclick="resetForm()">New Assessment</button>
+      <button class="btn btn-outline" onclick="document.getElementById('modal').classList.remove('show')">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── QUESTION DATA ──
+const questions = [
+  // READING — Literary
+  { id:'RL.CR', code:'RL.CR.11–12.1', codeClass:'code-r', domain:'Reading', topic:'Literary Text',
+    prompt:'I can <strong>cite strong textual evidence</strong> from a literary text to support both explicit and inferential analysis — including where the text leaves things uncertain.' },
+  { id:'RL.CI', code:'RL.CI.11–12.2', codeClass:'code-r', domain:'Reading', topic:'Literary Text',
+    prompt:'I can <strong>identify two or more themes</strong> in a literary text and explain how they develop, interact, and build on each other throughout the work. I can also write an objective summary.' },
+  { id:'RL.IT', code:'RL.IT.11–12.3', codeClass:'code-r', domain:'Reading', topic:'Literary Text',
+    prompt:'I can <strong>analyze an author\'s craft choices</strong> — like setting, plot ordering, and character development — and explain how those choices affect a story or drama.' },
+  { id:'RL.TS', code:'RL.TS.11–12.4', codeClass:'code-r', domain:'Reading', topic:'Literary Text',
+    prompt:'I can <strong>evaluate the structure of a literary text</strong> — why an author begins or ends the way they do — and explain how that structure contributes to meaning and aesthetic impact.' },
+  { id:'RL.PP', code:'RL.PP.11–12.5', codeClass:'code-r', domain:'Reading', topic:'Literary Text',
+    prompt:'I can <strong>compare perspectives or lenses across two or more texts</strong> on the same topic and justify which viewpoint is more convincing.' },
+  { id:'RL.MF', code:'RL.MF.11–12.6', codeClass:'code-r', domain:'Reading', topic:'Literary Text',
+    prompt:'I can <strong>synthesize complex information across multiple sources and formats</strong> to develop my own interpretation that goes beyond what any single text says.' },
+  { id:'RL.CT', code:'RL.CT.11–12.8', codeClass:'code-r', domain:'Reading', topic:'Literary Text',
+    prompt:'I can <strong>analyze texts of historical and literary significance</strong> for their themes, purposes, and rhetorical features, and compare how similar themes are treated across texts from the same period.' },
+  // READING — Informational
+  { id:'RI.CR', code:'RI.CR.11–12.1', codeClass:'code-r', domain:'Reading', topic:'Informational Text',
+    prompt:'I can <strong>cite a range of textual evidence</strong> from an informational text to support both explicit and inferential analysis.' },
+  { id:'RI.AA', code:'RI.AA.11–12.7', codeClass:'code-r', domain:'Reading', topic:'Informational Text',
+    prompt:'I can <strong>evaluate the reasoning in seminal U.S. and global texts</strong> — analyzing the premises, purposes, and arguments the author makes.' },
+  { id:'RI.CT', code:'RI.CT.11–12.8', codeClass:'code-r', domain:'Reading', topic:'Informational Text',
+    prompt:'I can <strong>analyze documents of historical and scientific significance</strong> — including primary sources — for their purposes, arguments, and relevance to U.S. or global history.' },
+  // WRITING
+  { id:'W.AW', code:'W.AW.11–12.1', codeClass:'code-w', domain:'Writing', topic:'Argument',
+    prompt:'I can <strong>write a strong argument</strong> — introducing a precise claim, developing it with valid reasoning and relevant evidence, addressing counterclaims, and concluding effectively.' },
+  { id:'W.IW', code:'W.IW.11–12.2', codeClass:'code-w', domain:'Writing', topic:'Informational',
+    prompt:'I can <strong>write informative/explanatory texts</strong> that convey complex ideas clearly — with strong organization, precise vocabulary, and appropriate style for the audience.' },
+  { id:'W.NW', code:'W.NW.11–12.3', codeClass:'code-w', domain:'Writing', topic:'Narrative',
+    prompt:'I can <strong>write narratives</strong> using effective technique — including dialogue, pacing, description, and sequencing — to create vivid experiences for the reader.' },
+  { id:'W.WP', code:'W.WP.11–12.4', codeClass:'code-w', domain:'Writing', topic:'Writing Process',
+    prompt:'I can <strong>plan, revise, edit, and rewrite</strong> my work effectively. I track my progress as a writer and can use MLA or APA style manuals when needed.' },
+  { id:'W.WR', code:'W.WR.11–12.5', codeClass:'code-w', domain:'Writing', topic:'Research',
+    prompt:'I can <strong>conduct research</strong> to answer a question or solve a problem — narrowing or broadening my inquiry and synthesizing information across multiple sources.' },
+  { id:'W.SE', code:'W.SE.11–12.6', codeClass:'code-w', domain:'Writing', topic:'Sources & Evidence',
+    prompt:'I can <strong>gather information from authoritative sources</strong>, assess their reliability, integrate them into my writing without plagiarism, and cite them correctly in MLA or APA format.' },
+  { id:'W.RW', code:'W.RW.11–12.7', codeClass:'code-w', domain:'Writing', topic:'Writing Routine',
+    prompt:'I <strong>write regularly</strong> — both over extended time frames and in shorter sittings — for a variety of tasks, purposes, and audiences.' },
+  // LANGUAGE
+  { id:'L.SS', code:'L.SS.11–12.1', codeClass:'code-l', domain:'Language', topic:'Conventions',
+    prompt:'I demonstrate <strong>command of English grammar, conventions, hyphenation, and spelling</strong> in my writing and speaking. I understand that usage conventions can change and are sometimes contested.' },
+  { id:'L.KL', code:'L.KL.11–12.2', codeClass:'code-l', domain:'Language', topic:'Knowledge of Language',
+    prompt:'I can <strong>apply my knowledge of language</strong> to make effective choices for meaning and style — including varying my syntax for effect and using academic and domain-specific vocabulary.' },
+  { id:'L.VL', code:'L.VL.11–12.3', codeClass:'code-l', domain:'Language', topic:'Vocabulary',
+    prompt:'I can <strong>determine the meaning of unknown words</strong> using context, word patterns, and reference materials. I can verify my understanding and track how authors develop key terms over a text.' },
+  { id:'L.VI', code:'L.VI.11–12.4', codeClass:'code-l', domain:'Language', topic:'Vocabulary',
+    prompt:'I can <strong>interpret figurative language</strong> (like hyperbole and paradox), analyze nuances between similar words, and explain how an author\'s word choices affect meaning and tone.' },
+  // SPEAKING & LISTENING
+  { id:'SL.PE', code:'SL.PE.11–12.1', codeClass:'code-s', domain:'Speaking & Listening', topic:'Collaboration',
+    prompt:'I can <strong>participate effectively in collaborative discussions</strong> — coming prepared with evidence, building on others\' ideas, asking probing questions, and engaging with diverse perspectives.' },
+  { id:'SL.II', code:'SL.II.11–12.2', codeClass:'code-s', domain:'Speaking & Listening', topic:'Integration',
+    prompt:'I can <strong>integrate information from multiple sources</strong> presented in different formats (visual, audio, quantitative) and evaluate the credibility and accuracy of each.' },
+  { id:'SL.ES', code:'SL.ES.11–12.3', codeClass:'code-s', domain:'Speaking & Listening', topic:'Evaluation',
+    prompt:'I can <strong>evaluate a speaker\'s reasoning, evidence, and rhetoric</strong> — assessing their stance, word choices, points of emphasis, and the logic of their argument.' },
+  { id:'SL.PI', code:'SL.PI.11–12.4', codeClass:'code-s', domain:'Speaking & Listening', topic:'Presentation',
+    prompt:'I can <strong>present information clearly, concisely, and logically</strong> with organization, development, and style appropriate to my task, purpose, and audience.' },
+  { id:'SL.UM', code:'SL.UM.11–12.5', codeClass:'code-s', domain:'Speaking & Listening', topic:'Media Use',
+    prompt:'I can <strong>strategically use digital media</strong> in presentations to enhance understanding and make my findings more compelling and clear.' },
+  { id:'SL.AS', code:'SL.AS.11–12.6', codeClass:'code-s', domain:'Speaking & Listening', topic:'Formal English',
+    prompt:'I can <strong>adapt my speech to different contexts</strong> and demonstrate command of formal English when the situation calls for it.' },
+];
+
+const ratingLabels = ['','Not Yet Meeting','Approaching','Meeting','Exceeding','Mastery'];
+const scores = {};
+const reflections = {};
+
+// ── BUILD UI ──
+function buildQuestions() {
+  const container = document.getElementById('questions-container');
+  const domains = ['Reading','Writing','Language','Speaking & Listening'];
+  const domainColors = {
+    'Reading': '#5b8dee',
+    'Writing': '#5aab6e',
+    'Language': '#e8b84b',
+    'Speaking & Listening': '#e05c5c',
+  };
+  const domainSubs = {
+    'Reading': 'Literary Text · Informational Text',
+    'Writing': 'Argument · Informational · Narrative · Process · Research',
+    'Language': 'Conventions · Knowledge of Language · Vocabulary',
+    'Speaking & Listening': 'Collaboration · Presentation · Media · Formal English',
+  };
+
+  domains.forEach(dom => {
+    const domQuestions = questions.filter(q => q.domain === dom);
+    if (!domQuestions.length) return;
+
+    const block = document.createElement('div');
+    block.className = 'domain-block';
+    block.innerHTML = `
+      <div class="domain-label">
+        <div class="domain-pip" style="background:${domainColors[dom]}"></div>
+        <div>
+          <div class="domain-name" style="color:${domainColors[dom]}">${dom}</div>
+          <div class="domain-sub">${domainSubs[dom]}</div>
+        </div>
+      </div>`;
+
+    domQuestions.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      card.id = 'qcard-' + q.id;
+
+      const btns = [1,2,3,4,5].map(v =>
+        `<button class="rating-btn" id="rbtn-${q.id}-${v}" onclick="rate('${q.id}',${v})" aria-label="${ratingLabels[v]}">
+          <span class="rnum">${v}</span>
+          <span class="rlabel">${ratingLabels[v]}</span>
+        </button>`
+      ).join('');
+
+      card.innerHTML = `
+        <div class="q-top">
+          <span class="q-code ${q.codeClass}">${q.code}</span>
+          <div class="q-body">
+            <div class="q-prompt">${q.prompt}</div>
+            <div class="rating-row">${btns}</div>
+          </div>
+        </div>
+        <div class="q-reflect" id="reflect-${q.id}">
+          <div class="reflect-label">Your reflection (optional) — What evidence do you have of this skill? What's still challenging?</div>
+          <textarea placeholder="Write a brief reflection…" oninput="reflections['${q.id}']=this.value" id="rtext-${q.id}"></textarea>
+        </div>`;
+
+      block.appendChild(card);
+    });
+
+    container.appendChild(block);
+  });
+}
+
+function rate(id, val) {
+  scores[id] = val;
+
+  // Update button styles
+  [1,2,3,4,5].forEach(v => {
+    const btn = document.getElementById(`rbtn-${id}-${v}`);
+    btn.className = 'rating-btn' + (v === val ? ' sel-' + val : '');
+  });
+
+  // Show reflection area
+  const reflect = document.getElementById('reflect-' + id);
+  reflect.classList.add('show');
+
+  // Mark card answered
+  document.getElementById('qcard-' + id).classList.add('answered');
+
+  updateProgress();
+}
+
+function updateProgress() {
+  const count = Object.keys(scores).length;
+  document.getElementById('answered-count').textContent = count;
+  document.getElementById('prog-num').textContent = count + '/27';
+  document.getElementById('mini-fill').style.width = Math.round((count/27)*100) + '%';
+}
+
+function submitAssessment() {
+  const last = document.getElementById('lastName').value.trim();
+  const first = document.getElementById('firstName').value.trim();
+  if (!last || !first) {
+    document.getElementById('name-val').classList.add('show');
+    document.getElementById('lastName').focus();
+    return;
+  }
+  document.getElementById('name-val').classList.remove('show');
+
+  const entry = {
+    id: Date.now(),
+    submittedAt: new Date().toISOString(),
+    lastName: last,
+    firstName: first,
+    period: document.getElementById('period').value.trim(),
+    teacher: document.getElementById('teacher').value.trim(),
+    date: document.getElementById('dateField').value || new Date().toISOString().split('T')[0],
+    scores: { ...scores },
+    reflections: { ...reflections },
+  };
+
+  // Save to localStorage
+  const existing = JSON.parse(localStorage.getItem('njsla_assessments') || '[]');
+  existing.push(entry);
+  localStorage.setItem('njsla_assessments', JSON.stringify(existing));
+
+  document.getElementById('modal-msg').textContent =
+    `${first} ${last}'s assessment has been saved to the Teacher Dashboard. ${Object.keys(scores).length} of 27 standards were rated.`;
+  document.getElementById('modal').classList.add('show');
+}
+
+function resetForm() {
+  Object.keys(scores).forEach(k => delete scores[k]);
+  Object.keys(reflections).forEach(k => delete reflections[k]);
+  document.getElementById('lastName').value = '';
+  document.getElementById('firstName').value = '';
+  document.getElementById('period').value = '';
+  document.getElementById('teacher').value = '';
+  document.getElementById('dateField').value = '';
+  document.querySelectorAll('.rating-btn').forEach(b => b.className = 'rating-btn');
+  document.querySelectorAll('.q-reflect').forEach(r => r.classList.remove('show'));
+  document.querySelectorAll('.q-card').forEach(c => c.classList.remove('answered'));
+  document.querySelectorAll('textarea').forEach(t => t.value = '');
+  updateProgress();
+  document.getElementById('modal').classList.remove('show');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function clearForm() {
+  if (confirm('Clear all your ratings and start over?')) resetForm();
+}
+
+// Set today's date
+document.getElementById('dateField').value = new Date().toISOString().split('T')[0];
+buildQuestions();
+</script>
+</body>
+</html>

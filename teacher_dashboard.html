@@ -1,0 +1,2140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade 11 ELA — Teacher Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --paper: #f5f0e8;
+    --cream: #faf7f2;
+    --gold: #c9973a;
+    --gold-light: #e8c06a;
+    --sage: #4a6741;
+    --sage-light: #7a9e71;
+    --muted: #8a8070;
+    --red: #b84b3c;
+    --border: #d4c9b5;
+    --card: #ffffff;
+    --blue: #2c4a6e;
+    --blue-light: #e8f0fa;
+    --orange: #c46a28;
+    --pending-amber: #92650a;
+    --pending-bg: #fdf8ec;
+    --pending-border: #d4a94a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--ink);
+    color: var(--paper);
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 320px; height: 320px;
+    border: 2px solid rgba(201,151,58,0.18);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 32px 24px;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .header-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 3.5vw, 2.4rem);
+    font-weight: 900;
+    line-height: 1.2;
+  }
+  header h1 span { color: var(--gold); }
+  .header-stats {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    align-items: flex-end;
+  }
+  .hstat {
+    text-align: center;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 10px 18px;
+    min-width: 80px;
+  }
+  .hstat-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .hstat-label {
+    font-size: 10px;
+    color: rgba(245,240,232,0.5);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* ── TABS ── */
+  .tab-bar {
+    background: var(--ink);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .tab-bar-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    gap: 0;
+  }
+  .tab-btn {
+    padding: 12px 20px;
+    border: none;
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.45);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { color: rgba(245,240,232,0.8); }
+  .tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+  /* ── MAIN ── */
+  .main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 28px 32px;
+  }
+
+  /* ── TOOLBAR ── */
+  .toolbar {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .toolbar-search {
+    flex: 1;
+    min-width: 200px;
+    position: relative;
+  }
+  .toolbar-search input {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 12px 9px 36px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    background: var(--card);
+    color: var(--ink);
+    outline: none;
+  }
+  .toolbar-search input:focus { border-color: var(--gold); }
+  .search-icon {
+    position: absolute;
+    left: 11px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+  .toolbar select {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    background: var(--card);
+    color: var(--ink);
+    outline: none;
+    cursor: pointer;
+  }
+  .toolbar select:focus { border-color: var(--gold); }
+  .btn {
+    padding: 9px 18px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .btn-primary { background: var(--ink); color: var(--paper); }
+  .btn-primary:hover { background: #2c2c44; }
+  .btn-gold { background: var(--gold); color: white; }
+  .btn-gold:hover { background: #b8862e; }
+  .btn-outline { background: transparent; border: 1.5px solid var(--border); color: var(--ink); }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+  .btn-danger { background: transparent; border: 1.5px solid var(--red); color: var(--red); }
+  .btn-danger:hover { background: var(--red); color: white; }
+
+  /* ── ALPHABET JUMP ── */
+  .alpha-nav {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .alpha-btn {
+    width: 28px; height: 28px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .alpha-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .alpha-btn.has-student { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .alpha-btn.has-student:hover { background: var(--gold); border-color: var(--gold); }
+
+  /* ── STUDENT TABLE ── */
+  .roster-section { display: none; }
+  .roster-section.active { display: block; }
+
+  .letter-group {
+    margin-bottom: 28px;
+  }
+  .letter-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--gold);
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .letter-count {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  .student-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .student-table th {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 10px 14px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-align: left;
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+  }
+  .student-table th:hover { background: #2c2c44; }
+  .student-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    vertical-align: middle;
+  }
+  .student-table tr:last-child td { border-bottom: none; }
+  .student-table tr:nth-child(even) td { background: var(--cream); }
+  .student-table tr:hover td { background: #f0ebdf; }
+
+  .domain-avg-cell {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    flex-wrap: nowrap;
+  }
+  .tiny-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: white;
+    white-space: nowrap;
+  }
+  .tb-reading { background: var(--blue); }
+  .tb-writing { background: var(--sage); }
+  .tb-language { background: var(--gold); }
+  .tb-speaking { background: var(--red); }
+  .tb-overall { background: var(--ink); }
+
+  .action-btns { display: flex; gap: 6px; }
+  .icon-btn {
+    width: 30px; height: 30px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: transparent;
+    cursor: pointer;
+    font-size: 13px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+    color: var(--muted);
+  }
+  .icon-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .icon-btn.danger:hover { border-color: var(--red); color: var(--red); }
+
+  /* ── STUDENT DETAIL MODAL ── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(4px);
+    z-index: 500;
+    display: none;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 32px 16px;
+    overflow-y: auto;
+  }
+  .modal-overlay.show { display: flex; }
+  .modal {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    width: 100%;
+    max-width: 820px;
+    overflow: hidden;
+    animation: slideUp 0.25s ease;
+    margin-bottom: 32px;
+  }
+  @keyframes slideUp {
+    from { transform: translateY(16px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .modal-header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .modal-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 900;
+  }
+  .modal-header-sub { font-size: 12px; color: rgba(245,240,232,0.5); margin-top: 4px; }
+  .modal-close {
+    background: transparent;
+    border: none;
+    color: rgba(245,240,232,0.5);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 0 4px;
+    line-height: 1;
+  }
+  .modal-close:hover { color: var(--paper); }
+  .modal-body { padding: 24px; }
+
+  .modal-scores-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .mscore-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    text-align: center;
+    background: var(--card);
+  }
+  .mscore-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    line-height: 1;
+  }
+  .mscore-label {
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 4px;
+  }
+  .mscore-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  .standard-detail-row {
+    display: grid;
+    grid-template-columns: 130px 1fr 60px 60px;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+    font-size: 12px;
+  }
+  .standard-detail-row:last-child { border-bottom: none; }
+  .sdr-code { font-weight: 700; font-size: 11px; }
+  .sdr-desc { color: var(--muted); line-height: 1.4; }
+  .mastery-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px; height: 26px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    color: white;
+  }
+  .mc-1 { background: var(--red); }
+  .mc-2 { background: var(--orange); }
+  .mc-3 { background: var(--gold); }
+  .mc-4 { background: var(--sage-light); }
+  .mc-5 { background: var(--sage); }
+  .mc-0 { background: var(--muted); }
+
+  .sdr-reflection {
+    font-size: 11px;
+    color: var(--muted);
+    font-style: italic;
+    line-height: 1.4;
+    grid-column: 1 / -1;
+    padding: 4px 8px;
+    background: var(--cream);
+    border-radius: 5px;
+    margin-top: 2px;
+    display: none;
+  }
+  .sdr-reflection.has-text { display: block; }
+
+  .domain-section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 12px 0 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .domain-section-label::before {
+    content: '';
+    width: 4px; height: 12px;
+    border-radius: 2px;
+    background: var(--gold);
+    display: inline-block;
+  }
+
+  /* ── OVERVIEW TAB ── */
+  .overview-section { display: none; }
+  .overview-section.active { display: block; }
+
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .ov-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+  }
+  .ov-card-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    margin-bottom: 4px;
+  }
+  .ov-card-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+  }
+
+  .standards-heat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+  .heat-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .heat-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-size: 12px;
+  }
+  .heat-label {
+    width: 130px;
+    flex-shrink: 0;
+    color: var(--muted);
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .heat-track {
+    flex: 1;
+    height: 12px;
+    background: var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .heat-fill {
+    height: 100%;
+    border-radius: 6px;
+    transition: width 0.5s ease;
+  }
+  .heat-score {
+    width: 30px;
+    text-align: right;
+    font-weight: 700;
+    font-size: 11px;
+  }
+
+  /* ── EMPTY STATE ── */
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--muted);
+  }
+  .empty-state-icon { font-size: 3rem; margin-bottom: 16px; }
+  .empty-state h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .empty-state p { font-size: 13px; line-height: 1.6; max-width: 380px; margin: 0 auto 20px; }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    z-index: 1000;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+    pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  /* ── MANUAL ENTRY FORM ── */
+  .manual-entry {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 24px;
+    display: none;
+  }
+  .manual-entry.open { display: block; }
+  .me-title {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .me-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr auto;
+    gap: 10px;
+    align-items: end;
+  }
+  .me-field label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 5px;
+  }
+  .me-field input {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    background: var(--paper);
+    color: var(--ink);
+    outline: none;
+  }
+  .me-field input:focus { border-color: var(--gold); }
+
+  @media (max-width: 768px) {
+    .main { padding: 20px 16px; }
+    .header-inner { padding: 20px 16px 16px; }
+    .tab-bar-inner { padding: 0 16px; }
+    .student-table { font-size: 12px; }
+    .me-fields { grid-template-columns: 1fr 1fr; }
+    .standard-detail-row { grid-template-columns: 100px 1fr 50px; }
+  }
+
+  /* ── PENDING BADGE ── */
+  .pending-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: var(--pending-bg); border: 1px solid var(--pending-border);
+    color: var(--pending-amber); border-radius: 5px;
+    font-size: 10px; font-weight: 700; padding: 2px 8px;
+    white-space: nowrap;
+  }
+  .grading-complete-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: #edf7eb; border: 1px solid #5a9050;
+    color: var(--sage); border-radius: 5px;
+    font-size: 10px; font-weight: 700; padding: 2px 8px;
+    white-space: nowrap;
+  }
+
+  /* ── GRADE RESPONSES VIEW ── */
+  .grading-toolbar {
+    display: flex; gap: 12px; align-items: center;
+    margin-bottom: 20px; flex-wrap: wrap;
+  }
+  .grading-filter-group {
+    display: flex; gap: 8px; align-items: center; flex-wrap: wrap; flex: 1;
+  }
+  .grading-filter-group select, .grading-filter-group input {
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 12px; font-family: 'DM Sans', sans-serif;
+    font-size: 13px; background: var(--card); color: var(--ink);
+    outline: none;
+  }
+  .grading-filter-group select:focus, .grading-filter-group input:focus { border-color: var(--gold); }
+
+  .grading-queue-header {
+    display: grid;
+    grid-template-columns: 180px 120px 120px 1fr 80px;
+    gap: 12px; padding: 10px 16px;
+    background: var(--ink); color: var(--paper);
+    border-radius: 8px 8px 0 0;
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .grading-queue {
+    border: 1px solid var(--border);
+    border-radius: 0 0 8px 8px;
+    overflow: hidden;
+    background: var(--card);
+    margin-bottom: 24px;
+  }
+  .grading-queue-row {
+    display: grid;
+    grid-template-columns: 180px 120px 120px 1fr 80px;
+    gap: 12px; padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    align-items: center; font-size: 13px;
+    transition: background 0.15s; cursor: pointer;
+  }
+  .grading-queue-row:last-child { border-bottom: none; }
+  .grading-queue-row:hover { background: var(--cream); }
+  .grading-queue-row.graded { background: #f4fbf3; }
+  .grading-queue-row.graded:hover { background: #ebf5ea; }
+  .gqr-student { font-weight: 700; font-size: 13px; }
+  .gqr-student span { display: block; font-size: 11px; font-weight: 400; color: var(--muted); }
+
+  /* ── GRADING MODAL ── */
+  .grading-modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.65);
+    backdrop-filter: blur(4px);
+    z-index: 600;
+    display: none; align-items: flex-start;
+    justify-content: center;
+    padding: 24px 16px; overflow-y: auto;
+  }
+  .grading-modal-overlay.show { display: flex; }
+  .grading-modal {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    width: 100%; max-width: 900px;
+    overflow: hidden;
+    animation: gmSlideUp 0.25s ease;
+    margin-bottom: 32px;
+  }
+  @keyframes gmSlideUp {
+    from { transform: translateY(16px); opacity: 0; }
+    to   { transform: translateY(0);    opacity: 1; }
+  }
+  .gm-header {
+    background: var(--ink); color: var(--paper);
+    padding: 18px 24px;
+    display: flex; align-items: flex-start;
+    justify-content: space-between; gap: 16px;
+  }
+  .gm-header-info h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; font-weight: 900;
+  }
+  .gm-header-info p { font-size: 12px; color: rgba(245,240,232,0.55); margin-top: 3px; }
+  .gm-nav {
+    display: flex; gap: 8px; align-items: center; flex-shrink: 0; flex-wrap: wrap;
+  }
+  .gm-nav-btn {
+    padding: 6px 14px; border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: transparent; color: rgba(245,240,232,0.7);
+    font-family: 'DM Sans', sans-serif; font-size: 12px;
+    font-weight: 600; cursor: pointer; transition: all 0.15s; white-space: nowrap;
+  }
+  .gm-nav-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .gm-nav-counter {
+    font-size: 11px; color: rgba(245,240,232,0.45); white-space: nowrap; padding: 0 4px;
+  }
+  .gm-close {
+    background: transparent; border: none;
+    color: rgba(245,240,232,0.5); font-size: 20px;
+    cursor: pointer; line-height: 1; padding: 0 4px;
+  }
+  .gm-close:hover { color: var(--paper); }
+
+  .gm-body {
+    display: grid; grid-template-columns: 1fr 340px;
+    min-height: 500px;
+  }
+  .gm-response-pane {
+    padding: 24px; border-right: 1px solid var(--border);
+    overflow-y: auto; max-height: 70vh;
+  }
+  .gm-grading-pane {
+    padding: 24px; overflow-y: auto; max-height: 70vh;
+    background: var(--card);
+  }
+
+  .gm-question-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 8px;
+  }
+  .gm-question-text {
+    font-size: 14px; line-height: 1.65; color: var(--ink2);
+    margin-bottom: 16px; padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .gm-question-text strong { font-weight: 600; }
+  .gm-question-text em { font-style: italic; }
+
+  .gm-response-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 8px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .gm-response-text {
+    background: white; border: 1px solid var(--border);
+    border-radius: 8px; padding: 16px 18px;
+    font-size: 14px; line-height: 1.75; color: var(--ink);
+    min-height: 120px; white-space: pre-wrap;
+    font-family: Georgia, serif;
+  }
+  .gm-response-empty {
+    background: var(--paper); border: 1.5px dashed var(--border);
+    border-radius: 8px; padding: 20px; text-align: center;
+    font-size: 13px; color: var(--muted); font-style: italic;
+  }
+
+  .gm-rubric-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; font-weight: 700; margin-bottom: 12px; color: var(--ink);
+  }
+  .gm-rubric-standard {
+    font-size: 11px; color: var(--muted); margin-bottom: 14px;
+    padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    line-height: 1.5;
+  }
+  .gm-rubric-level {
+    border: 1.5px solid var(--border); border-radius: 8px;
+    padding: 12px 14px; margin-bottom: 8px;
+    cursor: pointer; transition: all 0.15s;
+    background: var(--paper);
+  }
+  .gm-rubric-level:hover { border-color: var(--gold); background: #fdf8ec; }
+  .gm-rubric-level.sel-1 { border-color: var(--red); background: #fdf0f0; }
+  .gm-rubric-level.sel-2 { border-color: var(--orange); background: #fef4e0; }
+  .gm-rubric-level.sel-3 { border-color: var(--gold); background: #fdf8ec; }
+  .gm-rubric-level.sel-4 { border-color: var(--sage); background: #edf7eb; }
+  .gm-rubric-level-header {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 5px;
+  }
+  .gm-rubric-score {
+    width: 28px; height: 28px; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 800; color: white; flex-shrink: 0;
+  }
+  .rs-1 { background: var(--red); }
+  .rs-2 { background: var(--orange); }
+  .rs-3 { background: var(--gold); }
+  .rs-4 { background: var(--sage); }
+  .gm-rubric-level-name {
+    font-weight: 700; font-size: 13px;
+  }
+  .gm-rubric-level-desc {
+    font-size: 12px; color: var(--muted); line-height: 1.5;
+  }
+
+  .gm-save-row {
+    margin-top: 16px; padding-top: 16px;
+    border-top: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .gm-teacher-note-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 5px;
+  }
+  .gm-teacher-note {
+    width: 100%; border: 1px solid var(--border); border-radius: 6px;
+    padding: 8px 10px; font-family: 'DM Sans', sans-serif;
+    font-size: 12px; resize: vertical; min-height: 60px;
+    background: var(--paper); color: var(--ink); outline: none;
+  }
+  .gm-teacher-note:focus { border-color: var(--gold); }
+
+  /* ── STUDENT EXAM REVIEW (inside existing detail modal) ── */
+  .exam-review-section {
+    margin-top: 8px; padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .exam-review-q {
+    background: var(--cream); border: 1px solid var(--border);
+    border-radius: 8px; padding: 14px 16px; margin-bottom: 10px;
+  }
+  .erq-header {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 8px;
+  }
+  .erq-num {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .erq-type-badge {
+    font-size: 10px; font-weight: 600; padding: 2px 7px;
+    border-radius: 4px; color: white;
+  }
+  .etb-mc { background: var(--blue); }
+  .etb-sa { background: var(--orange); }
+  .erq-result-badge {
+    margin-left: auto; font-size: 10px; font-weight: 700;
+    padding: 2px 8px; border-radius: 4px;
+  }
+  .erb-correct { background: #edf7eb; color: var(--sage); }
+  .erb-wrong   { background: #fdf0f0; color: var(--red); }
+  .erb-pending { background: var(--pending-bg); color: var(--pending-amber); border: 1px solid var(--pending-border); }
+  .erb-graded  { background: #edf7eb; color: var(--sage); }
+  .erq-qtext {
+    font-size: 13px; line-height: 1.55; color: var(--ink); margin-bottom: 8px;
+  }
+  .erq-qtext strong { font-weight: 600; }
+  .erq-response {
+    background: white; border: 1px solid var(--border);
+    border-radius: 6px; padding: 10px 12px;
+    font-size: 13px; line-height: 1.65; color: var(--ink);
+    white-space: pre-wrap; font-style: italic;
+  }
+  .erq-mc-choice {
+    display: flex; align-items: flex-start; gap: 8px;
+    font-size: 13px; padding: 5px 8px; border-radius: 5px;
+    margin-bottom: 3px;
+  }
+  .erq-mc-choice.was-correct { background: #edf7eb; color: var(--sage); }
+  .erq-mc-choice.was-wrong   { background: #fdf0f0; color: var(--red); }
+  .erq-mc-choice.correct-key { background: #edf7eb; color: var(--sage); font-style: italic; }
+  .erq-letter {
+    width: 20px; height: 20px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; flex-shrink: 0;
+    background: var(--border); color: var(--ink);
+  }
+  .was-correct .erq-letter { background: var(--sage); color: white; }
+  .was-wrong   .erq-letter { background: var(--red); color: white; }
+  .correct-key .erq-letter { background: var(--sage-light); color: white; }
+
+  /* pending count badge on tab */
+  .tab-pending-count {
+    background: var(--red); color: white;
+    font-size: 10px; font-weight: 800;
+    padding: 1px 6px; border-radius: 8px;
+    margin-left: 5px; vertical-align: middle;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="header-eyebrow">2023 NJSLS-ELA · Grades 11–12 · Teacher Dashboard</div>
+      <h1>Grade 11 ELA<br><span>Assessment Tracker</span></h1>
+    </div>
+    <div class="header-stats">
+      <div class="hstat"><div class="hstat-val" id="stat-students">0</div><div class="hstat-label">Students</div></div>
+      <div class="hstat"><div class="hstat-val" id="stat-avg">–</div><div class="hstat-label">Class Avg</div></div>
+      <div class="hstat"><div class="hstat-val" id="stat-submitted">0</div><div class="hstat-label">Submitted</div></div>
+      <div class="hstat"><div class="hstat-val" id="stat-pending" style="color:var(--gold)">0</div><div class="hstat-label">Pending Review</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="tab-bar">
+  <div class="tab-bar-inner">
+    <button class="tab-btn active" onclick="switchView('roster',this)">👥 Class Roster</button>
+    <button class="tab-btn" onclick="switchView('overview',this)">📊 Class Overview</button>
+    <button class="tab-btn" id="tab-grading-btn" onclick="switchView('grading',this)">✍️ Grade Responses <span class="tab-pending-count" id="tab-pending-count" style="display:none">0</span></button>
+    <button class="tab-btn" onclick="switchView('manual',this)">➕ Manual Entry</button>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- ─── ROSTER VIEW ─── -->
+  <div class="roster-section active" id="view-roster">
+
+    <div class="toolbar">
+      <div class="toolbar-search">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search-input" placeholder="Search by name, period, or teacher…" oninput="renderRoster()">
+      </div>
+      <select id="filter-period" onchange="renderRoster()">
+        <option value="">All Periods</option>
+      </select>
+      <select id="sort-mode" onchange="renderRoster()">
+        <option value="alpha">Sort: A–Z (Last Name)</option>
+        <option value="alpha-z">Sort: Z–A</option>
+        <option value="score-desc">Sort: Highest Score</option>
+        <option value="score-asc">Sort: Lowest Score</option>
+        <option value="date">Sort: Most Recent</option>
+      </select>
+      <button class="btn btn-outline" onclick="exportCSV()">⬇ Export CSV</button>
+      <button class="btn btn-danger" onclick="clearAllData()">🗑 Clear All</button>
+    </div>
+
+    <div class="alpha-nav" id="alpha-nav"></div>
+
+    <div id="roster-content">
+      <div class="empty-state">
+        <div class="empty-state-icon">📋</div>
+        <h3>No assessments yet</h3>
+        <p>When students complete the <strong>Student Assessment Form</strong> on the same device or browser, their results will appear here automatically, sorted alphabetically.</p>
+        <button class="btn btn-gold" onclick="loadSampleData()">Load Sample Data</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ─── OVERVIEW VIEW ─── -->
+  <div class="overview-section" id="view-overview">
+    <div id="overview-content">
+      <div class="empty-state">
+        <div class="empty-state-icon">📊</div>
+        <h3>No data to display</h3>
+        <p>Overview charts and class averages will appear once students have submitted assessments.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── MANUAL ENTRY VIEW ─── -->
+  <div style="display:none" id="view-manual">
+    <div style="margin-bottom:16px; font-size:14px; color:var(--muted); line-height:1.6">
+      Use this form to manually add or update a student's mastery rating for each standard. This is useful for assessments completed on paper or observed during class activities.
+    </div>
+    <div class="manual-entry open" id="manual-form-wrapper">
+      <div class="me-title">➕ Add / Update Student Entry</div>
+      <div class="me-fields" style="margin-bottom:14px">
+        <div class="me-field">
+          <label>Last Name *</label>
+          <input type="text" id="me-last" placeholder="Smith">
+        </div>
+        <div class="me-field">
+          <label>First Name *</label>
+          <input type="text" id="me-first" placeholder="Alex">
+        </div>
+        <div class="me-field">
+          <label>Period</label>
+          <input type="text" id="me-period" placeholder="3">
+        </div>
+        <div class="me-field">
+          <label>Teacher</label>
+          <input type="text" id="me-teacher" placeholder="Ms. Johnson">
+        </div>
+        <div>
+          <label style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:5px">Date</label>
+          <input type="date" id="me-date">
+        </div>
+      </div>
+      <div id="me-standards-grid" style="margin-bottom:14px"></div>
+      <div style="display:flex;gap:10px">
+        <button class="btn btn-gold" onclick="saveManualEntry()">Save Entry</button>
+        <button class="btn btn-outline" onclick="clearManualForm()">Clear</button>
+      </div>
+      <div style="font-size:12px;color:var(--red);margin-top:8px;display:none" id="me-err">Please enter a first and last name.</div>
+    </div>
+  </div>
+
+  <!-- ─── GRADE RESPONSES VIEW ─── -->
+  <div style="display:none" id="view-grading">
+
+    <div class="grading-toolbar">
+      <div class="grading-filter-group">
+        <select id="grade-filter-period" onchange="renderGradingQueue()">
+          <option value="">All Periods</option>
+        </select>
+        <select id="grade-filter-status" onchange="renderGradingQueue()">
+          <option value="pending">Needs Grading</option>
+          <option value="graded">Already Graded</option>
+          <option value="all">All Responses</option>
+        </select>
+        <select id="grade-filter-standard" onchange="renderGradingQueue()">
+          <option value="">All Standards</option>
+        </select>
+        <input type="text" id="grade-search" placeholder="Search student name…" oninput="renderGradingQueue()" style="min-width:180px">
+      </div>
+      <button class="btn btn-gold" onclick="openNextUngraded()">Grade Next Ungraded →</button>
+    </div>
+
+    <div class="grading-queue-header">
+      <div>Student</div>
+      <div>Period</div>
+      <div>Standard</div>
+      <div>Response Preview</div>
+      <div>Status</div>
+    </div>
+    <div class="grading-queue" id="grading-queue-content">
+      <div class="empty-state" style="padding:40px">
+        <div class="empty-state-icon">✍️</div>
+        <h3>No written responses yet</h3>
+        <p>When students complete the exam, their written responses will appear here for teacher review.</p>
+      </div>
+    </div>
+
+  </div>
+
+</div><!-- end .main -->
+
+<!-- STUDENT DETAIL MODAL -->
+<div class="modal-overlay" id="detail-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <h2 id="modal-student-name">Student Name</h2>
+        <div class="modal-header-sub" id="modal-student-sub">Period · Teacher · Date</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="btn" style="padding:6px 14px;font-size:12px;background:var(--gold);color:var(--ink);border:none;border-radius:6px;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:600" id="modal-grade-btn" onclick="openGradingForStudent()" style="display:none">✍️ Grade Responses</button>
+        <button class="modal-close" onclick="closeDetail()">✕</button>
+      </div>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<!-- GRADING MODAL -->
+<div class="grading-modal-overlay" id="grading-modal">
+  <div class="grading-modal">
+    <div class="gm-header">
+      <div class="gm-header-info">
+        <h2 id="gm-title">Grade Written Response</h2>
+        <p id="gm-subtitle">Student · Standard · Period</p>
+      </div>
+      <div class="gm-nav">
+        <button class="gm-nav-btn" onclick="gradingNavPrev()">← Prev</button>
+        <span class="gm-nav-counter" id="gm-counter">1 of 1</span>
+        <button class="gm-nav-btn" onclick="gradingNavNext()">Next →</button>
+        <button class="gm-close" onclick="closeGradingModal()">✕</button>
+      </div>
+    </div>
+    <div class="gm-body">
+      <div class="gm-response-pane" id="gm-response-pane">
+        <!-- injected -->
+      </div>
+      <div class="gm-grading-pane" id="gm-grading-pane">
+        <!-- injected -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── STANDARDS METADATA ──
+const standards = [
+  { id:'RL.CR', label:'RL.CR.11–12.1', domain:'Reading', topic:'Literary Text', desc:'Cite textual evidence · literary (explicit & inferential)' },
+  { id:'RL.CI', label:'RL.CI.11–12.2', domain:'Reading', topic:'Literary Text', desc:'Two or more themes · development & interaction' },
+  { id:'RL.IT', label:'RL.IT.11–12.3', domain:'Reading', topic:'Literary Text', desc:'Author\'s choices · story/drama elements' },
+  { id:'RL.TS', label:'RL.TS.11–12.4', domain:'Reading', topic:'Literary Text', desc:'Text structure · effectiveness & aesthetic impact' },
+  { id:'RL.PP', label:'RL.PP.11–12.5', domain:'Reading', topic:'Literary Text', desc:'Perspectives/lenses across two or more texts' },
+  { id:'RL.MF', label:'RL.MF.11–12.6', domain:'Reading', topic:'Literary Text', desc:'Synthesize across multiple sources & formats' },
+  { id:'RL.CT', label:'RL.CT.11–12.8', domain:'Reading', topic:'Literary Text', desc:'Historical/literary significance · rhetorical features' },
+  { id:'RI.CR', label:'RI.CR.11–12.1', domain:'Reading', topic:'Informational Text', desc:'Cite textual evidence · informational (explicit & inferential)' },
+  { id:'RI.AA', label:'RI.AA.11–12.7', domain:'Reading', topic:'Informational Text', desc:'Reasoning in seminal U.S. & global texts' },
+  { id:'RI.CT', label:'RI.CT.11–12.8', domain:'Reading', topic:'Informational Text', desc:'Historical/scientific significance · primary sources' },
+  { id:'W.AW',  label:'W.AW.11–12.1',  domain:'Writing', topic:'Argument', desc:'Write arguments · valid reasoning & evidence' },
+  { id:'W.IW',  label:'W.IW.11–12.2',  domain:'Writing', topic:'Informational', desc:'Write informative/explanatory texts' },
+  { id:'W.NW',  label:'W.NW.11–12.3',  domain:'Writing', topic:'Narrative', desc:'Write narratives · technique & structure' },
+  { id:'W.WP',  label:'W.WP.11–12.4',  domain:'Writing', topic:'Writing Process', desc:'Plan, revise, edit · track progress · style manuals' },
+  { id:'W.WR',  label:'W.WR.11–12.5',  domain:'Writing', topic:'Research', desc:'Short & sustained research projects' },
+  { id:'W.SE',  label:'W.SE.11–12.6',  domain:'Writing', topic:'Sources & Evidence', desc:'Gather authoritative sources · cite MLA/APA' },
+  { id:'W.RW',  label:'W.RW.11–12.7',  domain:'Writing', topic:'Writing Routine', desc:'Write routinely · extended & shorter time frames' },
+  { id:'L.SS',  label:'L.SS.11–12.1',  domain:'Language', topic:'Conventions', desc:'Command of English system · conventions & spelling' },
+  { id:'L.KL',  label:'L.KL.11–12.2',  domain:'Language', topic:'Knowledge of Language', desc:'Language function in context · syntax · style' },
+  { id:'L.VL',  label:'L.VL.11–12.3',  domain:'Language', topic:'Vocabulary', desc:'Determine meaning of unknown & multiple-meaning words' },
+  { id:'L.VI',  label:'L.VI.11–12.4',  domain:'Language', topic:'Vocabulary', desc:'Figurative language, nuances, connotations' },
+  { id:'SL.PE', label:'SL.PE.11–12.1', domain:'Speaking & Listening', topic:'Collaboration', desc:'Collaborative discussions · civil & evidence-based' },
+  { id:'SL.II', label:'SL.II.11–12.2', domain:'Speaking & Listening', topic:'Integration', desc:'Integrate info across diverse formats & media' },
+  { id:'SL.ES', label:'SL.ES.11–12.3', domain:'Speaking & Listening', topic:'Evaluation', desc:'Evaluate speaker\'s reasoning, evidence & rhetoric' },
+  { id:'SL.PI', label:'SL.PI.11–12.4', domain:'Speaking & Listening', topic:'Presentation', desc:'Present findings clearly, concisely, logically' },
+  { id:'SL.UM', label:'SL.UM.11–12.5', domain:'Speaking & Listening', topic:'Media Use', desc:'Strategic use of digital media in presentations' },
+  { id:'SL.AS', label:'SL.AS.11–12.6', domain:'Speaking & Listening', topic:'Formal English', desc:'Adapt speech · command of formal English' },
+];
+
+const domainKeys = {
+  'Reading':            ['RL.CR','RL.CI','RL.IT','RL.TS','RL.PP','RL.MF','RL.CT','RI.CR','RI.AA','RI.CT'],
+  'Writing':            ['W.AW','W.IW','W.NW','W.WP','W.WR','W.SE','W.RW'],
+  'Language':           ['L.SS','L.KL','L.VL','L.VI'],
+  'Speaking & Listening': ['SL.PE','SL.II','SL.ES','SL.PI','SL.UM','SL.AS'],
+};
+
+const domainColors = { 'Reading':'#2c4a6e','Writing':'#4a6741','Language':'#c9973a','Speaking & Listening':'#b84b3c' };
+const masteryLabels = ['','Not Yet Meeting','Approaching','Meeting','Exceeding','Mastery'];
+const masteryColors = ['','var(--red)','var(--orange)','var(--gold)','var(--sage-light)','var(--sage)'];
+const masteryHex    = ['','#b84b3c','#c46a28','#c9973a','#7a9e71','#4a6741'];
+
+// ── DATA LAYER ──
+function getData() {
+  return JSON.parse(localStorage.getItem('njsla_assessments') || '[]');
+}
+function setData(d) {
+  localStorage.setItem('njsla_assessments', JSON.stringify(d));
+}
+
+function domainAvg(scores, domain) {
+  const keys = domainKeys[domain];
+  const vals = keys.map(k => scores[k]).filter(v => v && v !== 'pending' && typeof v === 'number');
+  if (!vals.length) return null;
+  return (vals.reduce((a,b) => a+b, 0) / vals.length);
+}
+function overallAvg(scores) {
+  const vals = Object.values(scores).filter(v => v && v !== 'pending' && typeof v === 'number');
+  if (!vals.length) return null;
+  return (vals.reduce((a,b) => a+b, 0) / vals.length);
+}
+function pendingCount(scores) {
+  return Object.values(scores||{}).filter(v => v === 'pending').length;
+}
+
+// ── HEADER STATS ──
+function updateStats() {
+  const data = getData();
+  document.getElementById('stat-students').textContent = data.length;
+  document.getElementById('stat-submitted').textContent = data.length;
+  const allAvgs = data.map(s => overallAvg(s.scores)).filter(v => v !== null);
+  const clsAvg = allAvgs.length ? (allAvgs.reduce((a,b)=>a+b,0)/allAvgs.length).toFixed(1) : '–';
+  document.getElementById('stat-avg').textContent = clsAvg;
+
+  // Count total ungraded short-answer responses across all students
+  let ungradedTotal = 0;
+  data.forEach(s => {
+    if (s.shortAnswerResponses) {
+      Object.values(s.shortAnswerResponses).forEach(r => {
+        if (r.teacherScore === null && r.responseText && r.responseText.trim()) ungradedTotal++;
+      });
+    }
+  });
+  document.getElementById('stat-pending').textContent = ungradedTotal;
+  const badge = document.getElementById('tab-pending-count');
+  if (badge) {
+    badge.textContent = ungradedTotal;
+    badge.style.display = ungradedTotal > 0 ? 'inline' : 'none';
+  }
+}
+
+// ── PERIOD FILTER ──
+function refreshPeriodFilter() {
+  const data = getData();
+  const periods = [...new Set(data.map(s => s.period).filter(Boolean))].sort();
+  const sel = document.getElementById('filter-period');
+  const cur = sel.value;
+  sel.innerHTML = '<option value="">All Periods</option>' +
+    periods.map(p => `<option value="${p}" ${p===cur?'selected':''}>${p}</option>`).join('');
+}
+
+// ── ALPHABET NAV ──
+function buildAlphaNav(data) {
+  const letters = new Set(data.map(s => s.lastName[0]?.toUpperCase()).filter(Boolean));
+  const nav = document.getElementById('alpha-nav');
+  nav.innerHTML = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(l =>
+    `<button class="alpha-btn${letters.has(l)?' has-student':''}" onclick="scrollToLetter('${l}')" title="${l}">${l}</button>`
+  ).join('');
+}
+
+function scrollToLetter(l) {
+  const el = document.getElementById('letter-' + l);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ── RENDER ROSTER ──
+function renderRoster() {
+  const data = getData();
+  const q = document.getElementById('search-input').value.toLowerCase();
+  const period = document.getElementById('filter-period').value;
+  const sortMode = document.getElementById('sort-mode').value;
+
+  let filtered = data.filter(s => {
+    const fullName = `${s.lastName} ${s.firstName}`.toLowerCase();
+    const matchQ = !q || fullName.includes(q) || (s.period||'').toLowerCase().includes(q) || (s.teacher||'').toLowerCase().includes(q);
+    const matchP = !period || s.period === period;
+    return matchQ && matchP;
+  });
+
+  // Sort
+  filtered.sort((a,b) => {
+    if (sortMode === 'alpha')       return (a.lastName+a.firstName).localeCompare(b.lastName+b.firstName);
+    if (sortMode === 'alpha-z')     return (b.lastName+b.firstName).localeCompare(a.lastName+a.firstName);
+    if (sortMode === 'score-desc')  return (overallAvg(b.scores)||0) - (overallAvg(a.scores)||0);
+    if (sortMode === 'score-asc')   return (overallAvg(a.scores)||0) - (overallAvg(b.scores)||0);
+    if (sortMode === 'date')        return new Date(b.submittedAt) - new Date(a.submittedAt);
+    return 0;
+  });
+
+  buildAlphaNav(data);
+
+  const content = document.getElementById('roster-content');
+  if (!data.length) {
+    content.innerHTML = `<div class="empty-state">
+      <div class="empty-state-icon">📋</div>
+      <h3>No assessments yet</h3>
+      <p>When students complete the <strong>Student Assessment Form</strong> on the same device or browser, their results will appear here automatically, sorted alphabetically.</p>
+      <button class="btn btn-gold" onclick="loadSampleData()">Load Sample Data</button>
+    </div>`;
+    return;
+  }
+  if (!filtered.length) {
+    content.innerHTML = `<div class="empty-state"><div class="empty-state-icon">🔍</div><h3>No results found</h3><p>Try a different search term or filter.</p></div>`;
+    return;
+  }
+
+  // Group alphabetically only in alpha sort mode
+  if (sortMode === 'alpha' || sortMode === 'alpha-z') {
+    const groups = {};
+    filtered.forEach(s => {
+      const l = s.lastName[0]?.toUpperCase() || '#';
+      if (!groups[l]) groups[l] = [];
+      groups[l].push(s);
+    });
+    const letters = Object.keys(groups).sort(sortMode === 'alpha-z' ? (a,b)=>b.localeCompare(a) : undefined);
+
+    content.innerHTML = letters.map(l => `
+      <div class="letter-group" id="letter-${l}">
+        <div class="letter-heading">${l} <span class="letter-count">${groups[l].length} student${groups[l].length>1?'s':''}</span></div>
+        ${buildTable(groups[l])}
+      </div>
+    `).join('');
+  } else {
+    content.innerHTML = buildTable(filtered);
+  }
+}
+
+function buildTable(rows) {
+  const rowsHTML = rows.map(s => {
+    const oa = overallAvg(s.scores);
+    const pc = pendingCount(s.scores);
+    const oaStr = oa ? oa.toFixed(1) : '–';
+    const oaColor = oa ? masteryHex[Math.round(oa)] : 'var(--muted)';
+    const domains = ['Reading','Writing','Language','Speaking & Listening'];
+    const domainBadges = domains.map((d,i) => {
+      const avg = domainAvg(s.scores, d);
+      const cls = ['tb-reading','tb-writing','tb-language','tb-speaking'][i];
+      return avg ? `<span class="tiny-badge ${cls}" title="${d}">${avg.toFixed(1)}</span>` : '';
+    }).join('');
+    const rated = Object.values(s.scores).filter(v => v && v !== 'pending').length;
+    const statusBadge = pc > 0
+      ? `<span class="pending-badge">⏳ ${pc} pending</span>`
+      : (s.source === 'exam' ? `<span class="grading-complete-badge">✓ Graded</span>` : '');
+    return `<tr>
+      <td><strong>${s.lastName}</strong>, ${s.firstName}</td>
+      <td>${s.period||'–'}</td>
+      <td>${s.teacher||'–'}</td>
+      <td>${s.date||'–'}</td>
+      <td>${rated}/27 ${statusBadge}</td>
+      <td><div class="domain-avg-cell">${domainBadges}</div></td>
+      <td><strong style="color:${oaColor};font-size:15px">${oaStr}</strong></td>
+      <td><div class="action-btns">
+        <button class="icon-btn" onclick="openDetail('${s.id}')" title="View Details">🔍</button>
+        ${s.shortAnswerResponses ? `<button class="icon-btn" onclick="openGradingForStudentId('${s.id}')" title="Grade Written Responses" style="color:var(--orange);border-color:var(--orange)">✍️</button>` : ''}
+        <button class="icon-btn danger" onclick="deleteEntry('${s.id}')" title="Delete">🗑</button>
+      </div></td>
+    </tr>`;
+  }).join('');
+
+  return `<table class="student-table">
+    <thead><tr>
+      <th onclick="setSortAndRender('alpha')">Student ↕</th>
+      <th>Period</th>
+      <th>Teacher</th>
+      <th>Date</th>
+      <th>Rated</th>
+      <th>By Domain</th>
+      <th onclick="setSortAndRender('score-desc')">Overall ↕</th>
+      <th>Actions</th>
+    </tr></thead>
+    <tbody>${rowsHTML}</tbody>
+  </table>`;
+}
+
+function setSortAndRender(mode) {
+  document.getElementById('sort-mode').value = mode;
+  renderRoster();
+}
+
+// ── STUDENT DETAIL ──
+function openDetail(id) {
+  const data = getData();
+  const s = data.find(x => String(x.id) === String(id));
+  if (!s) return;
+
+  document.getElementById('modal-student-name').textContent = `${s.lastName}, ${s.firstName}`;
+  document.getElementById('modal-student-sub').textContent =
+    [s.period && 'Period ' + s.period, s.teacher, s.date, s.source === 'exam' ? 'Exam submission' : s.source].filter(Boolean).join(' · ');
+
+  // Show/hide grade button based on whether student has written responses
+  const gradeBtn = document.getElementById('modal-grade-btn');
+  const hasWritten = s.shortAnswerResponses && Object.keys(s.shortAnswerResponses).length > 0;
+  gradeBtn.style.display = hasWritten ? 'inline-block' : 'none';
+  gradeBtn.dataset.studentId = String(s.id);
+
+  const domains = Object.keys(domainKeys);
+  let html = '';
+
+  // Summary cards
+  html += '<div class="modal-scores-grid">';
+  const oa = overallAvg(s.scores);
+  const pc = pendingCount(s.scores);
+  html += `<div class="mscore-card">
+    <div class="mscore-val" style="color:var(--ink)">${oa ? oa.toFixed(1) : '–'}</div>
+    <div class="mscore-label">Overall (MC)</div>
+    <div class="mscore-sub">${Object.values(s.scores).filter(v=>v&&v!=='pending').length}/27 graded${pc ? ` · ${pc} pending` : ''}</div>
+  </div>`;
+  domains.forEach(d => {
+    const avg = domainAvg(s.scores, d);
+    html += `<div class="mscore-card"><div class="mscore-val" style="color:${domainColors[d]}">${avg ? avg.toFixed(1) : '–'}</div><div class="mscore-label">${d}</div></div>`;
+  });
+  html += '</div>';
+
+  // Standards by domain with pending awareness
+  domains.forEach(dom => {
+    html += `<div class="domain-section-label">${dom}</div>`;
+    domainKeys[dom].forEach(k => {
+      const std = standards.find(x => x.id === k);
+      const score = s.scores[k];
+      const isPending = score === 'pending';
+      const chipClass = isPending ? '' : (score ? 'mc-' + score : 'mc-0');
+      const chipStyle = isPending ? 'background:var(--pending-amber);color:white;font-size:10px' : '';
+      const chipContent = isPending ? '⏳' : (score || '–');
+      const scoreLabel = isPending ? 'Pending' : (score ? masteryLabels[score] : 'Not rated');
+      html += `<div class="standard-detail-row">
+        <div class="sdr-code">${std.label}<br><span style="font-weight:400;color:var(--muted);font-size:10px">${std.topic}</span></div>
+        <div class="sdr-desc">${std.desc}</div>
+        <div><span class="mastery-chip ${chipClass}" style="${chipStyle}">${chipContent}</span></div>
+        <div style="font-size:11px;color:${isPending ? 'var(--pending-amber)' : 'var(--muted)'}">${scoreLabel}</div>
+      </div>`;
+    });
+  });
+
+  // Exam response review section
+  if (s.shortAnswerResponses && Object.keys(s.shortAnswerResponses).length > 0) {
+    html += `<div class="exam-review-section">
+      <div class="domain-section-label" style="margin-top:20px">Written Responses (Exam)</div>`;
+    Object.values(s.shortAnswerResponses).forEach(r => {
+      const isGraded = r.teacherScore !== null;
+      const scoreColor = isGraded ? masteryHex[r.teacherScore] || 'var(--sage)' : 'var(--pending-amber)';
+      html += `<div class="exam-review-q">
+        <div class="erq-header">
+          <span class="erq-num">${r.standardLabel || r.standardId}</span>
+          <span class="erq-type-badge etb-sa">Written</span>
+          <span class="erq-result-badge ${isGraded ? 'erb-graded' : 'erb-pending'}" style="${isGraded ? `background:${scoreColor}20;color:${scoreColor};border:1px solid ${scoreColor}40` : ''}">
+            ${isGraded ? `Score: ${r.teacherScore}/4` : '⏳ Awaiting grade'}
+          </span>
+        </div>
+        <div class="erq-qtext" style="margin-bottom:8px">${(r.questionText||'').substring(0,200)}${(r.questionText||'').length > 200 ? '…' : ''}</div>
+        ${r.responseText
+          ? `<div class="erq-response">${escHtml(r.responseText)}</div>`
+          : `<div style="font-size:12px;color:var(--muted);font-style:italic">No response submitted.</div>`}
+        ${r.teacherNote ? `<div style="margin-top:8px;font-size:12px;color:var(--muted);padding:6px 10px;background:var(--cream);border-radius:5px;border-left:3px solid var(--gold)">📝 <strong>Teacher note:</strong> ${escHtml(r.teacherNote)}</div>` : ''}
+      </div>`;
+    });
+    html += `</div>`;
+  }
+
+  // MC exam answers (if from exam source)
+  if (s.source === 'exam' && s.examDetail) {
+    html += `<div style="margin-top:16px;padding:14px 16px;background:var(--cream);border:1px solid var(--border);border-radius:8px;font-size:13px">
+      <strong>Multiple Choice:</strong> ${s.examDetail.mcCorrect}/${s.examDetail.mcTotal} correct
+      &nbsp;·&nbsp; <strong>Written responses:</strong> ${s.examDetail.shortAnswerCount} questions
+      &nbsp;·&nbsp; <strong>Grading complete:</strong> ${s.examDetail.gradingComplete ? '✅ Yes' : '⏳ No'}
+    </div>`;
+  }
+
+  document.getElementById('modal-body').innerHTML = html;
+  document.getElementById('detail-modal').classList.add('show');
+}
+
+function openGradingForStudent() {
+  const id = document.getElementById('modal-grade-btn').dataset.studentId;
+  closeDetail();
+  openGradingForStudentId(id);
+}
+
+function escHtml(str) {
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function closeDetail() {
+  document.getElementById('detail-modal').classList.remove('show');
+}
+
+// ── DELETE ──
+function deleteEntry(id) {
+  if (!confirm('Remove this student\'s assessment?')) return;
+  const data = getData().filter(s => String(s.id) !== String(id));
+  setData(data);
+  refreshAll();
+  toast('Entry removed.');
+}
+
+function clearAllData() {
+  if (!confirm('Delete ALL student assessments? This cannot be undone.')) return;
+  localStorage.removeItem('njsla_assessments');
+  refreshAll();
+  toast('All data cleared.');
+}
+
+// ── OVERVIEW ──
+function renderOverview() {
+  const data = getData();
+  const oc = document.getElementById('overview-content');
+  if (!data.length) {
+    oc.innerHTML = `<div class="empty-state"><div class="empty-state-icon">📊</div><h3>No data to display</h3><p>Submit assessments from students first.</p></div>`;
+    return;
+  }
+
+  const allAvgs = data.map(s => overallAvg(s.scores)).filter(v => v !== null);
+  const clsAvg = allAvgs.length ? (allAvgs.reduce((a,b)=>a+b,0)/allAvgs.length).toFixed(1) : '–';
+  const dom4 = ['Reading','Writing','Language','Speaking & Listening'];
+
+  // Count students with pending responses
+  const pendingStudents = data.filter(s => Object.values(s.scores||{}).some(v => v === 'pending')).length;
+
+  // Averages per standard — exclude 'pending' strings
+  const stdAvgs = standards.map(std => {
+    const vals = data.map(s => s.scores[std.id]).filter(v => typeof v === 'number' && v > 0);
+    const pendingForStd = data.filter(s => s.scores[std.id] === 'pending').length;
+    const avg = vals.length ? (vals.reduce((a,b)=>a+b,0)/vals.length) : null;
+    return { ...std, avg, count: vals.length, pendingCount: pendingForStd };
+  });
+
+  let html = '<div class="overview-grid">';
+  html += `<div class="ov-card"><div class="ov-card-val" style="color:var(--ink)">${clsAvg}</div><div class="ov-card-label">Class Average</div><div style="font-size:11px;color:var(--muted);margin-top:4px">MC scores only</div></div>`;
+  dom4.forEach(d => {
+    const avgs = data.map(s => domainAvg(s.scores, d)).filter(v=>v!==null);
+    const da = avgs.length ? (avgs.reduce((a,b)=>a+b,0)/avgs.length).toFixed(1) : '–';
+    html += `<div class="ov-card"><div class="ov-card-val" style="color:${domainColors[d]}">${da}</div><div class="ov-card-label">${d}</div></div>`;
+  });
+  html += `<div class="ov-card"><div class="ov-card-val" style="color:var(--ink)">${data.length}</div><div class="ov-card-label">Students</div></div>`;
+  if (pendingStudents > 0) {
+    html += `<div class="ov-card" style="border-color:var(--pending-border);background:var(--pending-bg)">
+      <div class="ov-card-val" style="color:var(--pending-amber)">${pendingStudents}</div>
+      <div class="ov-card-label" style="color:var(--pending-amber)">Awaiting Grading</div>
+      <div style="font-size:11px;color:var(--pending-amber);margin-top:4px">Written responses</div>
+    </div>`;
+  }
+  html += '</div>';
+
+  // Heat map per standard
+  html += '<div class="standards-heat"><div class="heat-title">Class Average by Standard (MC scores · pending = awaiting teacher grading)</div>';
+  dom4.forEach(dom => {
+    html += `<div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:${domainColors[dom]};margin:12px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--border)">${dom}</div>`;
+    domainKeys[dom].forEach(k => {
+      const s = stdAvgs.find(x => x.id === k);
+      const pct = s.avg ? (s.avg/5)*100 : 0;
+      const color = s.avg ? masteryHex[Math.round(s.avg)] : '#ccc';
+      const pendingNote = s.pendingCount > 0 ? `<span class="pending-badge" style="margin-left:4px">⏳ ${s.pendingCount}</span>` : '';
+      html += `<div class="heat-row">
+        <div class="heat-label" title="${s.label}">${s.label}</div>
+        <div class="heat-track"><div class="heat-fill" style="width:${pct}%;background:${color}"></div></div>
+        <div class="heat-score" style="color:${color}">${s.avg ? s.avg.toFixed(1) : '–'}</div>
+        <div style="font-size:10px;color:var(--muted);width:80px;flex-shrink:0;display:flex;align-items:center;gap:4px">${s.count}/${data.length}${pendingNote}</div>
+      </div>`;
+    });
+  });
+  html += '</div>';
+
+  // Strength / growth areas
+  const rated = stdAvgs.filter(s => s.avg !== null).sort((a,b) => b.avg - a.avg);
+  if (rated.length >= 3) {
+    html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:4px">';
+    html += `<div class="ov-card"><div style="font-size:12px;font-weight:700;color:var(--sage);letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px">💪 Class Strengths</div>`;
+    rated.slice(0,3).forEach(s => {
+      html += `<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:12px">
+        <span style="background:${masteryHex[Math.round(s.avg)]};color:white;padding:2px 7px;border-radius:4px;font-weight:700;font-size:11px">${s.avg.toFixed(1)}</span>
+        <span><strong>${s.label}</strong> — ${s.topic}</span>
+      </div>`;
+    });
+    html += '</div>';
+    html += `<div class="ov-card"><div style="font-size:12px;font-weight:700;color:var(--red);letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px">📈 Growth Areas</div>`;
+    rated.slice(-3).reverse().forEach(s => {
+      html += `<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:12px">
+        <span style="background:${masteryHex[Math.round(s.avg)]};color:white;padding:2px 7px;border-radius:4px;font-weight:700;font-size:11px">${s.avg.toFixed(1)}</span>
+        <span><strong>${s.label}</strong> — ${s.topic}</span>
+      </div>`;
+    });
+    html += '</div></div>';
+  }
+
+  oc.innerHTML = html;
+}
+
+// ── MANUAL ENTRY ──
+function buildManualGrid() {
+  const wrap = document.getElementById('me-standards-grid');
+  let html = '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px">';
+  const domains = Object.keys(domainKeys);
+  domains.forEach(dom => {
+    html += `<div style="grid-column:1/-1;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:${domainColors[dom]};margin-top:8px;padding-bottom:4px;border-bottom:1px solid var(--border)">${dom}</div>`;
+    domainKeys[dom].forEach(k => {
+      const std = standards.find(s => s.id === k);
+      html += `<div style="background:var(--paper);border:1px solid var(--border);border-radius:7px;padding:10px">
+        <div style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px">${std.label}</div>
+        <div style="font-size:11px;color:var(--ink);margin-bottom:8px">${std.desc}</div>
+        <div style="display:flex;gap:4px">
+          ${[1,2,3,4,5].map(v => `<button onclick="meRate('${k}',${v},this)" style="width:28px;height:28px;border-radius:5px;border:1px solid var(--border);background:var(--card);cursor:pointer;font-size:11px;font-weight:700;color:var(--muted);transition:all .15s" id="me-${k}-${v}">${v}</button>`).join('')}
+        </div>
+      </div>`;
+    });
+  });
+  html += '</div>';
+  wrap.innerHTML = html;
+}
+
+const meScores = {};
+function meRate(id, val, btn) {
+  meScores[id] = val;
+  const colors = ['','#b84b3c','#c46a28','#c9973a','#7a9e71','#4a6741'];
+  [1,2,3,4,5].forEach(v => {
+    const b = document.getElementById(`me-${id}-${v}`);
+    b.style.background = v === val ? colors[val] : 'var(--card)';
+    b.style.color = v === val ? 'white' : 'var(--muted)';
+    b.style.borderColor = v === val ? colors[val] : 'var(--border)';
+  });
+}
+
+function saveManualEntry() {
+  const last = document.getElementById('me-last').value.trim();
+  const first = document.getElementById('me-first').value.trim();
+  const errEl = document.getElementById('me-err');
+  if (!last || !first) { errEl.style.display = 'block'; return; }
+  errEl.style.display = 'none';
+
+  const entry = {
+    id: Date.now(),
+    submittedAt: new Date().toISOString(),
+    lastName: last,
+    firstName: first,
+    period: document.getElementById('me-period').value.trim(),
+    teacher: document.getElementById('me-teacher').value.trim(),
+    date: document.getElementById('me-date').value || new Date().toISOString().split('T')[0],
+    scores: { ...meScores },
+    reflections: {},
+    source: 'manual',
+  };
+
+  const data = getData();
+  data.push(entry);
+  setData(data);
+  refreshAll();
+  clearManualForm();
+  toast(`✔ ${first} ${last} saved.`);
+}
+
+function clearManualForm() {
+  ['me-last','me-first','me-period','me-teacher','me-date'].forEach(id => document.getElementById(id).value = '');
+  Object.keys(meScores).forEach(k => delete meScores[k]);
+  document.querySelectorAll('[id^="me-"]').forEach(b => {
+    if (b.tagName === 'BUTTON') {
+      b.style.background = 'var(--card)';
+      b.style.color = 'var(--muted)';
+      b.style.borderColor = 'var(--border)';
+    }
+  });
+}
+
+// ── EXPORT CSV ──
+function exportCSV() {
+  const data = getData();
+  if (!data.length) { toast('No data to export.'); return; }
+
+  const cols = [
+    'Last Name','First Name','Period','Teacher','Date','Source',
+    'Overall Avg (MC)','Grading Complete',
+    ...standards.map(s => s.label + ' (Mastery)'),
+    'Submitted At'
+  ];
+
+  const rows = [...data]
+    .sort((a,b) => (a.lastName+a.firstName).localeCompare(b.lastName+b.firstName))
+    .map(s => {
+      const oa = overallAvg(s.scores);
+      const gradingComplete = s.examDetail ? (s.examDetail.gradingComplete ? 'Yes' : 'No') : 'N/A';
+      return [
+        s.lastName, s.firstName, s.period||'', s.teacher||'', s.date||'',
+        s.source||'',
+        oa ? oa.toFixed(2) : '',
+        gradingComplete,
+        ...standards.map(st => {
+          const v = s.scores[st.id];
+          if (v === 'pending') return 'Pending';
+          return v || '';
+        }),
+        s.submittedAt,
+      ].map(v => `"${String(v).replace(/"/g,'""')}"`).join(',');
+    });
+
+  const csv = [cols.join(','), ...rows].join('\n');
+  const a = document.createElement('a');
+  a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+  a.download = `njsla_grade11_ela_${new Date().toISOString().split('T')[0]}.csv`;
+  a.click();
+  toast('CSV exported!');
+}
+
+// ── SAMPLE DATA ──
+function loadSampleData() {
+  const names = [
+    ['Anderson','Emma'],['Brown','Liam'],['Chen','Sophia'],['Davis','Noah'],
+    ['Evans','Olivia'],['Foster','Mason'],['Garcia','Ava'],['Harris','Ethan'],
+    ['Ibrahim','Isabella'],['Johnson','James'],['Kim','Mia'],['Lopez','Lucas'],
+    ['Martinez','Amelia'],['Nguyen','Benjamin'],['O\'Brien','Charlotte'],
+    ['Patel','Elijah'],['Quinn','Harper'],['Rodriguez','Sebastian'],
+    ['Smith','Aria'],['Thompson','Jackson'],['Ueda','Luna'],['Vasquez','Aiden'],
+    ['Williams','Chloe'],['Xu','Matthew'],['Young','Ella'],
+  ];
+  const periods = ['Period 1','Period 2','Period 3','Period 4'];
+  const teachers = ['Ms. Johnson','Mr. Rivera'];
+  const sample = names.map(([last,first]) => {
+    const scores = {};
+    standards.forEach(s => { scores[s.id] = Math.floor(Math.random()*3)+2; });
+    return {
+      id: Date.now() + Math.random(),
+      submittedAt: new Date(Date.now() - Math.random()*7*86400000).toISOString(),
+      lastName: last, firstName: first,
+      period: periods[Math.floor(Math.random()*4)],
+      teacher: teachers[Math.floor(Math.random()*2)],
+      date: new Date().toISOString().split('T')[0],
+      scores, reflections: {}, source: 'sample',
+    };
+  });
+  const existing = getData();
+  setData([...existing, ...sample]);
+  refreshAll();
+  toast('Sample data loaded — 25 students added.');
+}
+
+// ════════════════════════════════════════════
+// GRADE RESPONSES ENGINE
+// ════════════════════════════════════════════
+
+// Build flat list of all gradeable responses from all students
+function getAllResponses(filterStatus, filterPeriod, filterStandard, searchQ) {
+  const data = getData();
+  const list = [];
+  data.forEach(s => {
+    if (!s.shortAnswerResponses) return;
+    Object.entries(s.shortAnswerResponses).forEach(([qId, r]) => {
+      if (!r.responseText || !r.responseText.trim()) return; // skip blank
+      const isGraded = r.teacherScore !== null;
+      if (filterStatus === 'pending' && isGraded) return;
+      if (filterStatus === 'graded' && !isGraded) return;
+      if (filterPeriod && s.period !== filterPeriod) return;
+      if (filterStandard && r.standardId !== filterStandard) return;
+      if (searchQ) {
+        const name = `${s.lastName} ${s.firstName}`.toLowerCase();
+        if (!name.includes(searchQ.toLowerCase())) return;
+      }
+      list.push({
+        studentId: String(s.id),
+        studentName: `${s.lastName}, ${s.firstName}`,
+        period: s.period,
+        qId,
+        response: r,
+        isGraded,
+      });
+    });
+  });
+  // Sort: ungraded first, then by student last name alpha
+  list.sort((a,b) => {
+    if (a.isGraded !== b.isGraded) return a.isGraded ? 1 : -1;
+    return a.studentName.localeCompare(b.studentName);
+  });
+  return list;
+}
+
+function renderGradingQueue() {
+  const status   = document.getElementById('grade-filter-status')?.value || 'pending';
+  const period   = document.getElementById('grade-filter-period')?.value || '';
+  const standard = document.getElementById('grade-filter-standard')?.value || '';
+  const search   = document.getElementById('grade-search')?.value || '';
+
+  const list = getAllResponses(status, period, standard, search);
+  const container = document.getElementById('grading-queue-content');
+  if (!container) return;
+
+  // Store list on window so click handlers can reference it safely
+  window._gradingQueueList = list;
+  window._gradingQueueParams = { status, period, standard, search };
+
+  if (!list.length) {
+    container.innerHTML = `<div class="empty-state" style="padding:40px">
+      <div class="empty-state-icon">${status === 'pending' ? '🎉' : '📋'}</div>
+      <h3>${status === 'pending' ? 'All caught up!' : 'No responses found'}</h3>
+      <p>${status === 'pending' ? 'No ungraded written responses remaining.' : 'Try adjusting your filters.'}</p>
+    </div>`;
+    return;
+  }
+
+  container.innerHTML = list.map((item, idx) => {
+    const preview = escHtml((item.response.responseText || '').substring(0, 120));
+    const statusBadge = item.isGraded
+      ? `<span class="grading-complete-badge">✓ ${item.response.teacherScore}/4</span>`
+      : `<span class="pending-badge">⏳ Needs grade</span>`;
+    const stdMeta = standards.find(x => x.id === item.response.standardId);
+    const stdLabel = stdMeta ? stdMeta.label : (item.response.standardId || '–');
+    return `<div class="grading-queue-row ${item.isGraded ? 'graded' : ''}"
+      data-queue-idx="${idx}" onclick="openGradingModalFromQueue(this)">
+      <div class="gqr-student">${escHtml(item.studentName)}<span>${escHtml(item.period || '–')}</span></div>
+      <div style="font-size:12px;color:var(--muted)">${escHtml(item.period || '–')}</div>
+      <div style="font-size:11px;font-weight:700;color:var(--blue)">${stdLabel}</div>
+      <div style="font-size:12px;color:var(--muted);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical">${preview}${(item.response.responseText||'').length > 120 ? '…' : ''}</div>
+      <div>${statusBadge}</div>
+    </div>`;
+  }).join('');
+}
+
+function openGradingModalFromQueue(el) {
+  const idx = parseInt(el.dataset.queueIdx, 10);
+  const p = window._gradingQueueParams || {};
+  gmList = window._gradingQueueList || getAllResponses(p.status||'all', p.period||'', p.standard||'', p.search||'');
+  gmIndex = idx;
+  renderGradingModalContent();
+  document.getElementById('grading-modal').classList.add('show');
+}
+
+// Populate the standard filter dropdown for grading
+function buildGradingFilters() {
+  const data = getData();
+  const periods = [...new Set(data.map(s=>s.period).filter(Boolean))].sort();
+
+  const stdSel = document.getElementById('grade-filter-standard');
+  const perSel = document.getElementById('grade-filter-period');
+
+  if (stdSel) {
+    // Build a map of standardId → label from all shortAnswerResponses in storage
+    const stdLabelMap = {};
+    data.forEach(s => {
+      if (!s.shortAnswerResponses) return;
+      Object.values(s.shortAnswerResponses).forEach(r => {
+        if (r.standardId && !stdLabelMap[r.standardId]) {
+          const meta = standards.find(x => x.id === r.standardId);
+          stdLabelMap[r.standardId] = meta ? meta.label : r.standardId;
+        }
+      });
+    });
+    const cur = stdSel.value;
+    stdSel.innerHTML = '<option value="">All Standards</option>' +
+      Object.entries(stdLabelMap)
+        .sort((a,b) => a[0].localeCompare(b[0]))
+        .map(([id, label]) =>
+          `<option value="${id}" ${cur === id ? 'selected' : ''}>${label}</option>`
+        ).join('');
+  }
+
+  if (perSel) {
+    const cur = perSel.value;
+    perSel.innerHTML = '<option value="">All Periods</option>' +
+      periods.map(p => `<option value="${p}" ${p===cur?'selected':''}>${p}</option>`).join('');
+  }
+}
+
+// ── GRADING MODAL STATE ──
+let gmList = [];
+let gmIndex = 0;
+let gmCurrentScore = null;
+let gmCurrentNote = '';
+
+function openGradingModal(idx, status, period, standard, search) {
+  gmList = getAllResponses(status || 'all', period || '', standard || '', search || '');
+  gmIndex = Math.max(0, Math.min(idx, gmList.length - 1));
+  renderGradingModalContent();
+  document.getElementById('grading-modal').classList.add('show');
+}
+
+function openGradingForStudentId(studentId) {
+  const data = getData();
+  const s = data.find(x => String(x.id) === String(studentId));
+  if (!s || !s.shortAnswerResponses) { toast('No written responses for this student.'); return; }
+  // Build a list just for this student
+  gmList = Object.entries(s.shortAnswerResponses)
+    .filter(([,r]) => r.responseText && r.responseText.trim())
+    .map(([qId, r]) => ({
+      studentId: String(s.id),
+      studentName: `${s.lastName}, ${s.firstName}`,
+      period: s.period,
+      qId,
+      response: r,
+      isGraded: r.teacherScore !== null,
+    }));
+  if (!gmList.length) { toast('No written responses to grade.'); return; }
+  gmIndex = 0;
+  renderGradingModalContent();
+  document.getElementById('grading-modal').classList.add('show');
+}
+
+function openNextUngraded() {
+  const list = getAllResponses('pending', '', '', '');
+  if (!list.length) { toast('🎉 No ungraded responses remaining!'); return; }
+  gmList = list;
+  gmIndex = 0;
+  renderGradingModalContent();
+  document.getElementById('grading-modal').classList.add('show');
+}
+
+function renderGradingModalContent() {
+  if (!gmList.length) { closeGradingModal(); return; }
+  const item = gmList[gmIndex];
+  const r = item.response;
+  const stdMeta = standards.find(x => x.id === r.standardId) || {};
+
+  // Load current saved score & note from live storage
+  const liveData = getData();
+  const liveStudent = liveData.find(x => String(x.id) === item.studentId);
+  const liveR = liveStudent?.shortAnswerResponses?.[item.qId] || r;
+  gmCurrentScore = liveR.teacherScore;
+  gmCurrentNote  = liveR.teacherNote || '';
+
+  // Update header
+  document.getElementById('gm-title').textContent = `${item.studentName}`;
+  document.getElementById('gm-subtitle').textContent =
+    [item.period, r.standardLabel || r.standardId, stdMeta.desc || ''].filter(Boolean).join(' · ');
+  document.getElementById('gm-counter').textContent = `${gmIndex + 1} of ${gmList.length}`;
+
+  // Response pane
+  document.getElementById('gm-response-pane').innerHTML = `
+    <div class="gm-question-label">Question — ${r.standardLabel || r.standardId}</div>
+    <div class="gm-question-text">${r.questionText || '(Question text unavailable)'}</div>
+    <div class="gm-response-label">
+      Student Response
+      ${liveR.teacherScore !== null ? `<span class="grading-complete-badge" style="margin-left:auto">✓ Previously scored: ${liveR.teacherScore}/4</span>` : `<span class="pending-badge" style="margin-left:auto">⏳ Ungraded</span>`}
+    </div>
+    ${r.responseText && r.responseText.trim()
+      ? `<div class="gm-response-text">${escHtml(r.responseText)}</div>`
+      : `<div class="gm-response-empty">Student did not submit a response for this question.</div>`}`;
+
+  // Grading pane
+  const rubricLevels = r.rubricLevels && r.rubricLevels.length ? r.rubricLevels : [
+    { score:1, label:'Beginning',   desc:'Does not adequately address the standard.' },
+    { score:2, label:'Developing',  desc:'Partially addresses the standard with limited evidence.' },
+    { score:3, label:'Proficient',  desc:'Addresses the standard with appropriate evidence and reasoning.' },
+    { score:4, label:'Mastery',     desc:'Exceeds expectations with precise evidence and sophisticated analysis.' },
+  ];
+
+  let gradingHTML = `
+    <div class="gm-rubric-title">Score this Response</div>
+    <div class="gm-rubric-standard">
+      <strong>${stdMeta.label || r.standardId}:</strong> ${stdMeta.desc || ''}
+    </div>`;
+
+  rubricLevels.forEach(l => {
+    const isSel = gmCurrentScore === l.score;
+    gradingHTML += `
+      <div class="gm-rubric-level ${isSel ? 'sel-' + l.score : ''}" id="gml-${l.score}" onclick="gmSelectScore(${l.score})">
+        <div class="gm-rubric-level-header">
+          <div class="gm-rubric-score rs-${l.score}">${l.score}</div>
+          <div class="gm-rubric-level-name">${l.label}</div>
+        </div>
+        <div class="gm-rubric-level-desc">${l.desc}</div>
+      </div>`;
+  });
+
+  gradingHTML += `
+    <div class="gm-save-row">
+      <div>
+        <div class="gm-teacher-note-label">Teacher Note (optional)</div>
+        <textarea class="gm-teacher-note" id="gm-note-input" placeholder="Add a note for this student about this response…">${escHtml(gmCurrentNote)}</textarea>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-gold" style="flex:1" onclick="saveGradingScore()">Save Score</button>
+        <button class="btn btn-outline" style="padding:10px 14px" onclick="saveAndNext()">Save &amp; Next →</button>
+      </div>
+      <div id="gm-save-msg" style="font-size:12px;color:var(--sage);display:none;text-align:center">✓ Saved!</div>
+    </div>`;
+
+  document.getElementById('gm-grading-pane').innerHTML = gradingHTML;
+}
+
+function gmSelectScore(score) {
+  gmCurrentScore = score;
+  [1,2,3,4].forEach(s => {
+    const el = document.getElementById('gml-' + s);
+    if (el) el.className = 'gm-rubric-level' + (s === score ? ' sel-' + score : '');
+  });
+}
+
+function saveGradingScore(andNext) {
+  if (gmCurrentScore === null) {
+    toast('Please select a score (1–4) before saving.');
+    return false;
+  }
+  const item = gmList[gmIndex];
+  const noteEl = document.getElementById('gm-note-input');
+  const note = noteEl ? noteEl.value.trim() : '';
+
+  const data = getData();
+  const studentIdx = data.findIndex(x => String(x.id) === item.studentId);
+  if (studentIdx === -1) { toast('Student record not found.'); return false; }
+
+  const student = data[studentIdx];
+
+  // Save teacher score + note on the response
+  if (student.shortAnswerResponses && student.shortAnswerResponses[item.qId]) {
+    student.shortAnswerResponses[item.qId].teacherScore = gmCurrentScore;
+    student.shortAnswerResponses[item.qId].teacherNote  = note;
+    student.shortAnswerResponses[item.qId].gradedAt     = new Date().toISOString();
+  }
+
+  // Recalculate mastery for this standard using MC + new teacher score
+  recalcStandardMastery(student, item.response.standardId);
+
+  // Check if all short-answer responses for this student are graded
+  const allGraded = Object.values(student.shortAnswerResponses || {})
+    .every(r => !r.responseText || r.responseText.trim() === '' || r.teacherScore !== null);
+  if (student.examDetail) student.examDetail.gradingComplete = allGraded;
+
+  data[studentIdx] = student;
+  setData(data);
+  refreshAll();
+  if (currentView === 'grading') renderGradingQueue();
+
+  // Update gmList entry so counter reflects current state
+  gmList[gmIndex].isGraded = true;
+  gmList[gmIndex].response.teacherScore = gmCurrentScore;
+
+  const msg = document.getElementById('gm-save-msg');
+  if (msg) { msg.style.display = 'block'; setTimeout(() => { msg.style.display = 'none'; }, 1500); }
+  toast(`✓ Saved: ${item.studentName} · ${item.response.standardLabel || item.response.standardId} · Score ${gmCurrentScore}/4`);
+  return true;
+}
+
+function saveAndNext() {
+  if (saveGradingScore()) {
+    if (gmIndex < gmList.length - 1) {
+      gmIndex++;
+      renderGradingModalContent();
+    } else {
+      toast('🎉 All responses in this queue have been graded!');
+      closeGradingModal();
+    }
+  }
+}
+
+function gradingNavPrev() {
+  if (gmIndex > 0) { gmIndex--; renderGradingModalContent(); }
+}
+function gradingNavNext() {
+  if (gmIndex < gmList.length - 1) { gmIndex++; renderGradingModalContent(); }
+}
+
+function closeGradingModal() {
+  document.getElementById('grading-modal').classList.remove('show');
+  gmList = []; gmIndex = 0; gmCurrentScore = null;
+  if (currentView === 'grading') renderGradingQueue();
+}
+
+// ── RECALCULATE STANDARD MASTERY after teacher grades a short-answer ──
+// Map of short-answer question IDs to their standard IDs (mirrors exam data)
+const SA_STANDARD_MAP = {
+  'RL.CI.2': 'RL.CI', 'RL.CT.2': 'RL.CT', 'RL.PP.2': 'RL.PP',
+  'RI.AA.2': 'RI.AA', 'W.AW.3': 'W.AW',   'W.NW.2': 'W.NW',
+  'W.RW.2': 'W.RW',   'SL.PI.2': 'SL.PI',
+};
+// MC points for each standard (1 point per MC question, 2 MC per standard typically)
+const SA_RUBRIC_MAX = 4;
+
+function recalcStandardMastery(student, standardId) {
+  if (!student.shortAnswerResponses) return;
+
+  // Gather all SA responses for this standard
+  const saForStd = Object.values(student.shortAnswerResponses)
+    .filter(r => r.standardId === standardId);
+
+  // Get MC mastery hint from existing scores (before this standard was set to pending)
+  // We re-derive: MC contributes 1pt each, SA contributes teacher score (1-4 mapped to pct)
+  // Simple approach: if all SA graded, compute combined mastery
+  const allSAGraded = saForStd.every(r => r.teacherScore !== null);
+  if (!allSAGraded) {
+    student.scores[standardId] = 'pending'; // still waiting
+    return;
+  }
+
+  const saTotal = saForStd.reduce((a, r) => a + (r.teacherScore || 0), 0);
+  const saMax   = saForStd.length * SA_RUBRIC_MAX;
+  const saPct   = saMax > 0 ? saTotal / saMax : 0;
+
+  // Blend with MC if we have a prior numeric score; otherwise use SA alone
+  const priorScore = typeof student.scores[standardId] === 'number' ? student.scores[standardId] : null;
+  // Map SA pct to 1-5 mastery scale, then average with MC if available
+  let saMastery;
+  if (saPct >= 0.90) saMastery = 5;
+  else if (saPct >= 0.75) saMastery = 4;
+  else if (saPct >= 0.60) saMastery = 3;
+  else if (saPct >= 0.40) saMastery = 2;
+  else saMastery = 1;
+
+  // If there was a valid prior MC score, blend 50/50 (MC + SA equally weighted)
+  // Prior score was MC-only; now we have SA — average them
+  // Note: prior was already mapped 1-5 from MC only
+  if (priorScore && priorScore !== 'pending') {
+    student.scores[standardId] = Math.round((priorScore + saMastery) / 2);
+  } else {
+    student.scores[standardId] = saMastery;
+  }
+}
+
+// ── TAB SWITCHING ──
+let currentView = 'roster';
+function switchView(view, btn) {
+  currentView = view;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  ['roster','overview','grading','manual'].forEach(v => {
+    const el = document.getElementById('view-' + v);
+    if (el) { el.style.display = 'none'; el.classList.remove('active'); }
+  });
+  const target = document.getElementById('view-' + view);
+  if (target) { target.style.display = 'block'; target.classList.add('active'); }
+
+  if (view === 'roster')   renderRoster();
+  if (view === 'overview') renderOverview();
+  if (view === 'grading')  { buildGradingFilters(); renderGradingQueue(); }
+}
+
+// ── TOAST ──
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ── REFRESH ALL ──
+function refreshAll() {
+  updateStats();
+  refreshPeriodFilter();
+  if (currentView === 'roster')   renderRoster();
+  if (currentView === 'overview') renderOverview();
+  if (currentView === 'grading')  { buildGradingFilters(); renderGradingQueue(); }
+}
+
+// ── POLL FOR NEW SUBMISSIONS & GRADING CHANGES ──
+let lastStorageSnapshot = localStorage.getItem('njsla_assessments') || '[]';
+setInterval(() => {
+  const current = localStorage.getItem('njsla_assessments') || '[]';
+  if (current !== lastStorageSnapshot) {
+    const prevCount = JSON.parse(lastStorageSnapshot).length;
+    const newCount  = JSON.parse(current).length;
+    lastStorageSnapshot = current;
+    refreshAll();
+    if (newCount > prevCount) toast('🎉 New submission received!');
+  }
+}, 4000);
+
+// Close modals on overlay click
+document.getElementById('detail-modal').addEventListener('click', e => {
+  if (e.target === document.getElementById('detail-modal')) closeDetail();
+});
+document.getElementById('grading-modal').addEventListener('click', e => {
+  if (e.target === document.getElementById('grading-modal')) closeGradingModal();
+});
+
+// ── INIT ──
+document.getElementById('me-date').value = new Date().toISOString().split('T')[0];
+buildManualGrid();
+refreshAll();
+renderRoster();
+</script>
+</body>
+</html>
